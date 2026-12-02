@@ -27,7 +27,7 @@ export default function DiagramNode({ node, cx, cy, width, height, shown, delay,
     <m.g
       className={emphasisClass[node.emphasis ?? "default"]}
       style={{ transformBox: "fill-box", transformOrigin: "center" }}
-      initial={instant ? false : hidden}
+      initial={hidden}
       animate={shown ? { opacity: 1, scale: 1 } : hidden}
       transition={{ duration: instant ? 0 : 0.45, delay: shown && !instant ? delay : 0, ease: "easeOut" }}
     >

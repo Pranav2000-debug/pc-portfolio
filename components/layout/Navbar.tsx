@@ -71,7 +71,7 @@ export default function Navbar() {
           <m.nav
             id={PANEL_ID}
             aria-label="Mobile"
-            className="absolute inset-x-0 top-full border-b border-border bg-background/95 backdrop-blur-md md:hidden"
+            className="absolute inset-x-0 top-full border-b border-border bg-background md:hidden"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}

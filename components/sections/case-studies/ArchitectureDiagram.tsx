@@ -4,11 +4,15 @@ import * as m from "motion/react-m";
 import { useReducedMotion } from "motion/react";
 import type { Diagram } from "@/lib/types";
 import DiagramNode from "./DiagramNode";
+import { useIsDesktop } from "./useIsDesktop";
 
 const STEPS = 4;
-const VIEW_H = 60;
 const NODE_H = 6.6;
-const toY = (y: number) => y * 0.7 - 5;
+// Horizontal below-lg layout is swapped onto a tall box so labels stay near 12px on a phone.
+const HORIZONTAL = { w: 100, h: 60 };
+const VERTICAL = { w: 60, h: 100 };
+const place = (x: number, y: number, vertical: boolean) =>
+  vertical ? { x: 30 + (y - 50) * 0.67, y: x } : { x, y: y * 0.7 - 5 };
 const nodeWidth = (label: string) => label.length * 1.27 + 3.2;
 
 type ArchitectureDiagramProps = {
@@ -21,6 +25,8 @@ type ArchitectureDiagramProps = {
 
 export default function ArchitectureDiagram({ diagram, activeStep, sequential = false }: ArchitectureDiagramProps) {
   const reduce = !!useReducedMotion();
+  const vertical = !useIsDesktop();
+  const view = vertical ? VERTICAL : HORIZONTAL;
   const step = reduce ? STEPS - 1 : activeStep;
   const perStep = diagram.nodes.length / STEPS;
   const stepOf = (index: number) => Math.floor(index / perStep);
@@ -32,21 +38,23 @@ export default function ArchitectureDiagram({ diagram, activeStep, sequential = 
     const b = byId.get(to);
     if (!a || !b) return [];
     const index = Math.max(a.index, b.index);
-    const d = `M ${a.node.x} ${toY(a.node.y)} L ${b.node.x} ${toY(b.node.y)}`;
+    const p = place(a.node.x, a.node.y, vertical);
+    const q = place(b.node.x, b.node.y, vertical);
+    const d = `M ${p.x} ${p.y} L ${q.x} ${q.y}`;
     return [{ key: `${from}-${to}`, d, index }];
   });
 
   const label = `Architecture: ${diagram.nodes.map((n) => n.label).join(" to ")}`;
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-border bg-card/40 p-2 sm:p-4 lg:overflow-visible">
+    <div className="rounded-xl border border-border bg-card/40 p-2 sm:p-4">
       <div className="[background-image:radial-gradient(color-mix(in_oklab,var(--foreground)_14%,transparent)_1px,transparent_1px)] [background-size:20px_20px]">
         <svg
           role="img"
           aria-label={label}
-          viewBox={`0 0 100 ${VIEW_H}`}
+          viewBox={`0 0 ${view.w} ${view.h}`}
           preserveAspectRatio="xMidYMid meet"
-          className="block min-w-[600px] w-full overflow-visible lg:min-w-0"
+          className="block w-full overflow-visible"
         >
           {edges.map((e) => {
             const shown = step >= stepOf(e.index);
@@ -58,7 +66,7 @@ export default function ArchitectureDiagram({ diagram, activeStep, sequential = 
                 strokeWidth={0.25}
                 strokeLinecap="round"
                 className="stroke-input"
-                initial={reduce ? false : { pathLength: 0, opacity: 0 }}
+                initial={{ pathLength: 0, opacity: 0 }}
                 animate={shown ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
                 transition={{
                   duration: reduce ? 0 : 0.6,
@@ -68,19 +76,22 @@ export default function ArchitectureDiagram({ diagram, activeStep, sequential = 
               />
             );
           })}
-          {diagram.nodes.map((node, i) => (
-            <DiagramNode
-              key={node.id}
-              node={node}
-              cx={node.x}
-              cy={toY(node.y)}
-              width={nodeWidth(node.label)}
-              height={NODE_H}
-              shown={step >= stepOf(i)}
-              delay={delayOf(i)}
-              instant={reduce}
-            />
-          ))}
+          {diagram.nodes.map((node, i) => {
+            const { x, y } = place(node.x, node.y, vertical);
+            return (
+              <DiagramNode
+                key={node.id}
+                node={node}
+                cx={x}
+                cy={y}
+                width={nodeWidth(node.label)}
+                height={NODE_H}
+                shown={step >= stepOf(i)}
+                delay={delayOf(i)}
+                instant={reduce}
+              />
+            );
+          })}
           {!reduce &&
             edges
               .filter((e) => stepOf(e.index) === step)

@@ -1,10 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import { easeInOut, useMotionTemplate, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { easeInOut, useMotionTemplate, useScroll, useTransform } from "motion/react";
 import * as m from "motion/react-m";
 import DitherSurface from "@/components/effects/DitherSurface";
-import { cn } from "@/lib/utils";
 import type { BuildCard } from "@/lib/types";
 import StatList from "./StatList";
 import TimelineRuler from "./TimelineRuler";
@@ -17,7 +16,6 @@ type MorphCardProps = { data: BuildCard };
 
 export default function MorphCard({ data }: MorphCardProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
   // 0 closed tile, 1 fully open: grow 0-0.35, hold 0.35-0.65, shrink 0.65-1.
@@ -34,18 +32,12 @@ export default function MorphCard({ data }: MorphCardProps) {
   return (
     <div ref={ref} className="h-full">
       <div
-        className={cn(
-          "flex items-center justify-center",
-          reduced ? "py-16 md:py-24" : "sticky top-0 h-dvh",
-        )}
+        className="sticky top-0 flex h-dvh items-center justify-center motion-reduce:static motion-reduce:h-auto motion-reduce:py-16 md:motion-reduce:py-24"
       >
-        <div className={cn("relative w-[min(92vw,1200px)]", !reduced && "h-[78dvh]")}>
+        <div className="relative h-[78dvh] w-[min(92vw,1200px)] motion-reduce:h-auto">
           <m.div
-            style={reduced ? undefined : { clipPath }}
-            className={cn(
-              "relative overflow-hidden rounded-[2rem] border border-border bg-card",
-              reduced ? "min-h-[78dvh]" : "h-full",
-            )}
+            style={{ clipPath }}
+            className="relative h-full overflow-hidden rounded-[2rem] border border-border bg-card motion-reduce:min-h-[78dvh] motion-reduce:[clip-path:none]!"
           >
             <DitherSurface />
             <div
@@ -61,8 +53,8 @@ export default function MorphCard({ data }: MorphCardProps) {
               className="pointer-events-none absolute inset-x-12 top-0 h-px bg-linear-to-r from-transparent via-highlight to-transparent"
             />
             <m.div
-              style={reduced ? undefined : { opacity: contentOpacity, y: contentY }}
-              className="pointer-events-none relative flex h-full min-h-[inherit] flex-col justify-between gap-10 pt-10 sm:pt-14"
+              style={{ opacity: contentOpacity, y: contentY }}
+              className="pointer-events-none relative flex motion-reduce:opacity-100! motion-reduce:transform-none! h-full min-h-[inherit] flex-col justify-between gap-10 pt-10 sm:pt-14"
             >
               <div className="flex flex-col gap-10 px-6 sm:px-10 lg:px-14">
                 <div className="flex flex-col gap-4">
@@ -74,19 +66,17 @@ export default function MorphCard({ data }: MorphCardProps) {
                 <StatList stats={data.stats} />
               </div>
               <div className="pb-6 sm:pb-8">
-                <TimelineRuler ticks={data.timeline} progress={reduced ? undefined : rulerProgress} />
+                <TimelineRuler ticks={data.timeline} progress={rulerProgress} />
               </div>
             </m.div>
           </m.div>
-          {!reduced && (
-            <m.div
-              aria-hidden
-              style={{ opacity: tileOpacity }}
-              className="pointer-events-none absolute inset-0 m-auto grid size-24 place-items-center rounded-3xl bg-card ring-1 ring-highlight/50"
-            >
-              <span className="font-heading text-3xl font-semibold tracking-tight text-foreground">PC</span>
-            </m.div>
-          )}
+          <m.div
+            aria-hidden
+            style={{ opacity: tileOpacity }}
+            className="pointer-events-none absolute inset-0 m-auto grid size-24 place-items-center rounded-3xl bg-card ring-1 ring-highlight/50 motion-reduce:hidden"
+          >
+            <span className="font-heading text-3xl font-semibold tracking-tight text-foreground">PC</span>
+          </m.div>
         </div>
       </div>
     </div>

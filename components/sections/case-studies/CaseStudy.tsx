@@ -25,14 +25,14 @@ export default function CaseStudy({ study }: { study: CaseStudyData }) {
   const diagramStep = isDesktop ? active : entered ? study.steps.length - 1 : -1;
 
   return (
-    <article aria-labelledby={`${study.slug}-title`} className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-x-12 lg:gap-y-16">
+    <article aria-labelledby={`${study.slug}-title`} className="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-x-12 lg:gap-y-16">
       <div className="lg:col-span-2">
         <CaseStudyHeader study={study} />
       </div>
-      <div ref={diagramRef} className="lg:sticky lg:top-24 lg:col-start-2 lg:row-start-2 lg:self-start">
+      <div ref={diagramRef} className="min-w-0 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-2 lg:self-start">
         <ArchitectureDiagram diagram={study.diagram} activeStep={diagramStep} sequential={!isDesktop} />
       </div>
-      <div ref={stepsRef} className="lg:col-start-1 lg:row-start-2">
+      <div ref={stepsRef} className="min-w-0 lg:col-start-1 lg:row-start-2">
         <StepList steps={study.steps} activeStep={isDesktop && !reduce ? active : null} />
       </div>
     </article>

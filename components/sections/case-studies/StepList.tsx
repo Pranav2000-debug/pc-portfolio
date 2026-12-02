@@ -16,7 +16,7 @@ export default function StepList({ steps, activeStep }: StepListProps) {
           <li
             key={step.title}
             className={cn(
-              "mb-10 transition-opacity duration-300 last:mb-0 lg:mb-0 lg:flex lg:min-h-[70vh] lg:items-center",
+              "mb-10 transition-opacity duration-300 last:mb-0 lg:mb-0 lg:flex lg:min-h-[55vh] lg:items-center",
               !active && "opacity-30",
             )}
           >

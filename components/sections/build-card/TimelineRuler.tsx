@@ -1,4 +1,4 @@
-import { useMotionValue, useTransform, type MotionValue } from "motion/react";
+import { useTransform, type MotionValue } from "motion/react";
 import * as m from "motion/react-m";
 import { cn } from "@/lib/utils";
 import type { TimelineTick } from "@/lib/types";
@@ -7,8 +7,8 @@ const TICK_WIDTH = 88;
 
 type TimelineRulerProps = {
   ticks: TimelineTick[];
-  /** 0 centres the first tick, 1 centres the live tick. Omit for the settled end state. */
-  progress?: MotionValue<number>;
+  /** 0 centres the first tick, 1 centres the live tick. Reduced motion shows the settled end state via CSS. */
+  progress: MotionValue<number>;
 };
 
 function describe(ticks: TimelineTick[]) {
@@ -21,9 +21,9 @@ function describe(ticks: TimelineTick[]) {
 }
 
 export default function TimelineRuler({ ticks, progress }: TimelineRulerProps) {
-  const settled = useMotionValue(1);
+  // Reduced motion pins the settled offset in CSS (right edge 44px = TICK_WIDTH / 2 past centre).
   // The track is anchored at the container centre, so x aligns a tick centre with it.
-  const x = useTransform(progress ?? settled, [0, 1], [-TICK_WIDTH / 2, -(ticks.length - 0.5) * TICK_WIDTH]);
+  const x = useTransform(progress, [0, 1], [-TICK_WIDTH / 2, -(ticks.length - 0.5) * TICK_WIDTH]);
 
   return (
     <div>
@@ -34,7 +34,7 @@ export default function TimelineRuler({ ticks, progress }: TimelineRulerProps) {
       >
         <m.div
           style={{ x, width: ticks.length * TICK_WIDTH }}
-          className="absolute left-1/2 top-0 flex h-full items-start pt-8"
+          className="absolute left-1/2 top-0 flex h-full items-start pt-8 motion-reduce:left-auto motion-reduce:right-[calc(50%-44px)] motion-reduce:transform-none!"
         >
           <span className="absolute right-full top-8 w-screen border-t border-muted-foreground/40" />
           <span className="absolute left-full top-8 w-screen border-t border-dashed border-muted-foreground/40" />

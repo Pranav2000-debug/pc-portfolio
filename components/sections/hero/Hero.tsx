@@ -46,14 +46,9 @@ export default function Hero() {
         </HeroReveal>
 
         <HeroReveal delay={0.8}>
-          <ul aria-label="Core stack" className="mt-12 flex flex-wrap items-center font-mono text-sm text-muted-foreground">
-            {hero.stack.map((item, i) => (
-              <li key={item} className="flex items-center">
-                {i > 0 && (
-                  <span aria-hidden className="mx-3 text-highlight">
-                    ·
-                  </span>
-                )}
+          <ul aria-label="Core stack" className="mt-12 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm text-muted-foreground">
+            {hero.stack.map((item) => (
+              <li key={item} className="flex items-center gap-2 before:size-1.5 before:rounded-full before:bg-highlight">
                 {item}
               </li>
             ))}
