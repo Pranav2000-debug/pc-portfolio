@@ -4,7 +4,8 @@ import { useRef } from "react";
 import { easeInOut, useMotionTemplate, useScroll, useTransform } from "motion/react";
 import * as m from "motion/react-m";
 import DitherSurface from "@/components/effects/DitherSurface";
-import type { BuildCard } from "@/lib/types";
+import { siteData } from "@/lib/data";
+import type { BuildCardData } from "@/lib/types";
 import StatList from "./StatList";
 import TimelineRuler from "./TimelineRuler";
 
@@ -12,7 +13,7 @@ const TILE = 96;
 const RADIUS_CLOSED = 24;
 const RADIUS_OPEN = 32;
 
-type MorphCardProps = { data: BuildCard };
+type MorphCardProps = { data: BuildCardData };
 
 export default function MorphCard({ data }: MorphCardProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -75,7 +76,7 @@ export default function MorphCard({ data }: MorphCardProps) {
             style={{ opacity: tileOpacity }}
             className="pointer-events-none absolute inset-0 m-auto grid size-24 place-items-center rounded-3xl bg-card ring-1 ring-highlight/50 motion-reduce:hidden"
           >
-            <span className="font-heading text-3xl font-semibold tracking-tight text-foreground">PC</span>
+            <span className="font-heading text-3xl font-semibold tracking-tight text-foreground">{siteData.initials}</span>
           </m.div>
         </div>
       </div>

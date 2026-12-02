@@ -2,9 +2,9 @@
 
 import * as m from "motion/react-m";
 import { useReducedMotion } from "motion/react";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import type { Diagram } from "@/lib/types";
 import DiagramNode from "./DiagramNode";
-import { useIsDesktop } from "./useIsDesktop";
 
 const STEPS = 4;
 const NODE_H = 6.6;
@@ -25,7 +25,7 @@ type ArchitectureDiagramProps = {
 
 export default function ArchitectureDiagram({ diagram, activeStep, sequential = false }: ArchitectureDiagramProps) {
   const reduce = !!useReducedMotion();
-  const vertical = !useIsDesktop();
+  const vertical = !useMediaQuery("(min-width: 1024px)");
   const view = vertical ? VERTICAL : HORIZONTAL;
   const step = reduce ? STEPS - 1 : activeStep;
   const perStep = diagram.nodes.length / STEPS;

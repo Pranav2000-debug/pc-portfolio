@@ -1,4 +1,9 @@
-export type Cta = { label: string; href: string; external?: boolean };
+export type Cta = {
+  label: string;
+  href: string;
+  external?: boolean;
+  variant: "default" | "outline" | "ghost";
+};
 
 export type SiteData = {
   name: string;
@@ -9,11 +14,12 @@ export type SiteData = {
   github: string;
   linkedin: string;
   resume: string;
+  initials: string;
 };
 
 export type NavLink = { label: string; href: string };
 
-export type Hero = {
+export type HeroData = {
   eyebrow: string;
   headline: string;
   subline: string;
@@ -28,7 +34,7 @@ export type TimelineTick = {
   live?: boolean;
 };
 
-export type BuildCard = {
+export type BuildCardData = {
   eyebrow: string;
   headline: string;
   stats: { value: string; label: string }[];
@@ -39,7 +45,7 @@ export type CaseStepTitle = "Problem" | "Breakdown" | "Design" | "Shipped";
 
 export type CaseStep = { title: CaseStepTitle; lines: string[] };
 
-export type DiagramNode = {
+export type DiagramNodeData = {
   id: string;
   label: string;
   x: number;
@@ -48,11 +54,11 @@ export type DiagramNode = {
 };
 
 export type Diagram = {
-  nodes: DiagramNode[];
+  nodes: DiagramNodeData[];
   edges: [string, string][];
 };
 
-export type CaseStudy = {
+export type CaseStudyData = {
   slug: string;
   title: string;
   label: string;
@@ -72,7 +78,7 @@ export type ExperienceRole = {
   bullets: string[];
 };
 
-export type ExperienceEntry = {
+export type ExperienceEntryData = {
   company: string;
   location: string;
   roles: ExperienceRole[];
@@ -97,10 +103,20 @@ export type PersonalProject = {
   image: string;
 };
 
-export type Contact = {
+export type ContactData = {
   heading: string;
   blurb: string;
+  emailLabel: string;
   email: string;
   linkedin: string;
   github: string;
 };
+
+export type SectionCopy = {
+  index: string;
+  eyebrow: string;
+  title: string;
+  description?: string;
+};
+
+export type SectionKey = "work" | "experience" | "skills" | "projects" | "contact";

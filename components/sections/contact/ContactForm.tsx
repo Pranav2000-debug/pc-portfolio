@@ -4,12 +4,12 @@ import { useState } from "react";
 import { CircleAlert, CircleCheck, LoaderCircle, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { CONTACT_LIMITS, EMAIL_RE } from "@/lib/contact";
 import FormField from "./FormField";
 
 type FieldName = "name" | "email" | "subject" | "message";
 type Status = "idle" | "loading" | "success" | "error";
 
-// Limits and email pattern mirror app/api/contact/route.ts.
 const FIELDS: {
   name: FieldName;
   label: string;
@@ -18,17 +18,16 @@ const FIELDS: {
   autoComplete?: string;
   multiline?: boolean;
 }[] = [
-  { name: "name", label: "Name", max: 100, autoComplete: "name" },
-  { name: "email", label: "Email", max: 200, type: "email", autoComplete: "email" },
-  { name: "subject", label: "Subject", max: 200 },
-  { name: "message", label: "Message", max: 5000, multiline: true },
+  { name: "name", label: "Name", max: CONTACT_LIMITS.name, autoComplete: "name" },
+  { name: "email", label: "Email", max: CONTACT_LIMITS.email, type: "email", autoComplete: "email" },
+  { name: "subject", label: "Subject", max: CONTACT_LIMITS.subject },
+  { name: "message", label: "Message", max: CONTACT_LIMITS.message, multiline: true },
 ];
-const EMAIL_RE = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
 
-type Values = Record<FieldName, string> & { website: string };
+type Values = Record<FieldName, string> & { contact_hp: string };
 type Errors = Partial<Record<FieldName, string>>;
 
-const EMPTY: Values = { name: "", email: "", subject: "", message: "", website: "" };
+const EMPTY: Values = { name: "", email: "", subject: "", message: "", contact_hp: "" };
 
 function validate(field: (typeof FIELDS)[number], value: string): string | undefined {
   const v = value.trim();
@@ -94,8 +93,8 @@ export default function ContactForm() {
           {/* Honeypot: hidden from people and screen readers; bots fill it and the API drops the request. */}
           <input
             type="text"
-            name="website"
-            value={values.website}
+            name="contact_hp"
+            value={values.contact_hp}
             onChange={handleChange}
             tabIndex={-1}
             autoComplete="off"

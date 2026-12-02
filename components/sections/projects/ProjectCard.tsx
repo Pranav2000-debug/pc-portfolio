@@ -1,7 +1,8 @@
 import Image from "next/image";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink as ExternalLinkIcon } from "lucide-react";
 import { IconBrandGithub } from "@tabler/icons-react";
-import Chip from "@/components/shared/Chip";
+import ChipList from "@/components/shared/ChipList";
+import ExternalLink from "@/components/shared/ExternalLink";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { PersonalProject } from "@/lib/types";
@@ -24,38 +25,22 @@ export default function ProjectCard({ project }: { project: PersonalProject }) {
         </Badge>
         <h3 className="mt-3 font-heading text-xl font-semibold text-foreground">{project.title}</h3>
         <p className="mt-1 text-sm text-muted-foreground">{project.subtitle}</p>
-        <p className="mt-3 line-clamp-4 text-sm text-muted-foreground">{project.description}</p>
-        <ul className="mt-4 flex flex-wrap gap-1.5">
-          {project.stack.map((item) => (
-            <li key={item}>
-              <Chip>{item}</Chip>
-            </li>
-          ))}
-        </ul>
+        <p className="mt-3 text-sm text-muted-foreground">{project.description}</p>
+        <ChipList items={project.stack} label="Stack" className="mt-4 gap-1.5" />
         <div className="mt-auto flex flex-wrap gap-2 pt-5">
           {project.liveUrl && (
             <Button asChild variant="outline" size="lg">
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Live site for ${project.title} (opens in a new tab)`}
-              >
-                <ExternalLink aria-hidden />
-                Live
-              </a>
+              <ExternalLink href={project.liveUrl}>
+                <ExternalLinkIcon aria-hidden />
+                Live<span className="sr-only"> site for {project.title}</span>
+              </ExternalLink>
             </Button>
           )}
           <Button asChild variant="outline" size="lg">
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`GitHub repository for ${project.title} (opens in a new tab)`}
-            >
+            <ExternalLink href={project.githubUrl}>
               <IconBrandGithub aria-hidden />
-              GitHub
-            </a>
+              GitHub<span className="sr-only"> repository for {project.title}</span>
+            </ExternalLink>
           </Button>
         </div>
       </div>

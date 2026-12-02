@@ -1,6 +1,6 @@
-import type { BuildCard } from "@/lib/types";
+import type { BuildCardData } from "@/lib/types";
 
-type StatListProps = { stats: BuildCard["stats"] };
+type StatListProps = { stats: BuildCardData["stats"] };
 
 export default function StatList({ stats }: StatListProps) {
   return (

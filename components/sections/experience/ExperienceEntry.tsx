@@ -1,4 +1,4 @@
-import type { ExperienceEntry as ExperienceEntryData } from "@/lib/types";
+import type { ExperienceEntryData } from "@/lib/types";
 
 export default function ExperienceEntry({ entry }: { entry: ExperienceEntryData }) {
   return (

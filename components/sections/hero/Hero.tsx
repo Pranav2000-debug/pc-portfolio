@@ -1,11 +1,10 @@
+import ExternalLink from "@/components/shared/ExternalLink";
+import Reveal from "@/components/shared/Reveal";
 import Section from "@/components/shared/Section";
 import DecodeText from "@/components/shared/DecodeText";
 import { Button } from "@/components/ui/button";
 import { hero } from "@/lib/data";
 import HeroFluid from "./HeroFluid";
-import HeroReveal from "./HeroReveal";
-
-const ctaVariants = ["default", "outline", "ghost"] as const;
 
 export default function Hero() {
   return (
@@ -18,9 +17,9 @@ export default function Hero() {
       />
 
       <div className="relative z-10 py-12">
-        <HeroReveal>
+        <Reveal>
           <p className="font-mono text-sm tracking-widest text-highlight uppercase">{hero.eyebrow}</p>
-        </HeroReveal>
+        </Reveal>
 
         <DecodeText
           as="h1"
@@ -28,24 +27,23 @@ export default function Hero() {
           className="mt-6 max-w-4xl font-heading text-5xl leading-[0.95] font-bold tracking-tighter text-balance text-foreground sm:text-6xl lg:text-7xl xl:text-8xl"
         />
 
-        <HeroReveal delay={0.5}>
+        <Reveal delay={0.5}>
           <p className="mt-8 max-w-[60ch] text-lg text-muted-foreground">{hero.subline}</p>
-        </HeroReveal>
+        </Reveal>
 
-        <HeroReveal delay={0.65} className="mt-10 flex flex-wrap gap-3">
-          {hero.ctas.map((cta, i) => (
-            <Button key={cta.label} asChild size="lg" variant={ctaVariants[i] ?? "ghost"}>
-              <a
-                href={cta.href}
-                {...(cta.external && { target: "_blank", rel: "noopener noreferrer" })}
-              >
-                {cta.label}
-              </a>
+        <Reveal delay={0.65} className="mt-10 flex flex-wrap gap-3">
+          {hero.ctas.map((cta) => (
+            <Button key={cta.label} asChild size="lg" variant={cta.variant}>
+              {cta.external ? (
+                <ExternalLink href={cta.href}>{cta.label}</ExternalLink>
+              ) : (
+                <a href={cta.href}>{cta.label}</a>
+              )}
             </Button>
           ))}
-        </HeroReveal>
+        </Reveal>
 
-        <HeroReveal delay={0.8}>
+        <Reveal delay={0.8}>
           <ul aria-label="Core stack" className="mt-12 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm text-muted-foreground">
             {hero.stack.map((item) => (
               <li key={item} className="flex items-center gap-2 before:size-1.5 before:rounded-full before:bg-highlight">
@@ -53,7 +51,7 @@ export default function Hero() {
               </li>
             ))}
           </ul>
-        </HeroReveal>
+        </Reveal>
       </div>
     </Section>
   );

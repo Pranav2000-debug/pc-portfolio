@@ -79,6 +79,10 @@
   }
 }
 
+@utility focus-ring {
+  @apply focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none;
+}
+
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--input) var(--background);

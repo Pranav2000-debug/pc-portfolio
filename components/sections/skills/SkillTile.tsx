@@ -11,9 +11,6 @@ const accent: Record<SkillTier["id"], { top: string; marker: string }> = {
   practice: { top: "border-t-highlight", marker: "bg-highlight" },
 };
 
-// motion-reduce classes force the final state even though the inline initial style is server-rendered
-const final = "motion-reduce:transform-none! motion-reduce:opacity-100!";
-
 const reveal = { outline: { opacity: 0, y: 6 }, filled: { opacity: 1, y: 0 } };
 
 export default function SkillTile({ tier }: { tier: SkillTier }) {
@@ -32,7 +29,7 @@ export default function SkillTile({ tier }: { tier: SkillTier }) {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.3 }}
-        className={cn("absolute inset-0 rounded-xl border border-dashed border-input", final)}
+        className="absolute inset-0 rounded-xl border border-dashed border-input"
       />
       <m.div
         aria-hidden
@@ -40,10 +37,10 @@ export default function SkillTile({ tier }: { tier: SkillTier }) {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.4, delay: 0.3 }}
-        className={cn("absolute inset-0 rounded-xl border border-border border-t-2 bg-card", top, final)}
+        className={cn("absolute inset-0 rounded-xl border border-border border-t-2 bg-card", top)}
       />
       <div className="relative p-6">
-        <m.div variants={reveal} transition={{ duration: 0.3 }} className={final}>
+        <m.div variants={reveal} transition={{ duration: 0.3 }}>
           <h3 className="flex items-center gap-2 font-heading text-xl font-semibold text-foreground">
             <span aria-hidden className={cn("size-2 rounded-full", marker)} />
             {tier.title}
@@ -52,7 +49,7 @@ export default function SkillTile({ tier }: { tier: SkillTier }) {
         </m.div>
         <ul className="mt-5 flex flex-wrap gap-2">
           {tier.skills.map((skill) => (
-            <m.li key={skill} variants={reveal} transition={{ duration: 0.25 }} className={final}>
+            <m.li key={skill} variants={reveal} transition={{ duration: 0.25 }}>
               <Chip>{skill}</Chip>
             </m.li>
           ))}

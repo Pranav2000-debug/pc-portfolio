@@ -2,7 +2,7 @@
 
 import * as m from "motion/react-m";
 import { cn } from "@/lib/utils";
-import type { DiagramNode as DiagramNodeData } from "@/lib/types";
+import type { DiagramNodeData } from "@/lib/types";
 
 const emphasisClass = {
   primary: "stroke-primary text-primary",

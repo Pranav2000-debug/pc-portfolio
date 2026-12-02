@@ -1,10 +1,13 @@
 import { IconArrowUpRight } from "@tabler/icons-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import Chip from "@/components/shared/Chip";
-import type { CaseStudy } from "@/lib/types";
+import ChipList from "@/components/shared/ChipList";
+import ExternalLink from "@/components/shared/ExternalLink";
+import type { CaseStudyData } from "@/lib/types";
 
-export default function CaseStudyHeader({ study }: { study: CaseStudy }) {
+type CaseStudyHeaderProps = { study: CaseStudyData; privateLabel: string };
+
+export default function CaseStudyHeader({ study, privateLabel }: CaseStudyHeaderProps) {
   const host = study.liveUrl ? new URL(study.liveUrl).hostname.replace(/^www\./, "") : null;
   return (
     <header className="max-w-3xl">
@@ -16,24 +19,17 @@ export default function CaseStudyHeader({ study }: { study: CaseStudy }) {
       <div className="mt-5">
         {study.privacy === "live" && study.liveUrl ? (
           <Button asChild variant="highlight" size="lg">
-            <a href={study.liveUrl} target="_blank" rel="noopener noreferrer">
+            <ExternalLink href={study.liveUrl}>
               Visit {host}
               <IconArrowUpRight aria-hidden />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
+            </ExternalLink>
           </Button>
         ) : (
-          <Badge variant="highlight">Company work · private</Badge>
+          <Badge variant="highlight">{privateLabel}</Badge>
         )}
       </div>
       <p className="mt-6 text-lg text-muted-foreground">{study.summary}</p>
-      <ul className="mt-6 flex flex-wrap gap-2" aria-label="Stack">
-        {study.stack.map((item) => (
-          <li key={item}>
-            <Chip>{item}</Chip>
-          </li>
-        ))}
-      </ul>
+      <ChipList items={study.stack} label="Stack" className="mt-6" />
     </header>
   );
 }

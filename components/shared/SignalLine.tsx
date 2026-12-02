@@ -3,7 +3,7 @@
 import * as m from "motion/react-m";
 import { useScroll, useSpring, useTransform } from "motion/react";
 
-/** Cyan rail down the left gutter that fills as the visitor scrolls the build stages (desktop only). */
+/** Cyan rail down the left gutter that fills with whole-page scroll progress (xl screens and up). */
 export default function SignalLine() {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });

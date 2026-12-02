@@ -1,11 +1,13 @@
 import type {
-  BuildCard,
-  CaseStudy,
-  Contact,
-  ExperienceEntry,
-  Hero,
+  BuildCardData,
+  CaseStudyData,
+  ContactData,
+  ExperienceEntryData,
+  HeroData,
   NavLink,
   PersonalProject,
+  SectionCopy,
+  SectionKey,
   SiteData,
   SkillTier,
 } from "./types";
@@ -19,6 +21,7 @@ export const siteData: SiteData = {
   github: "https://github.com/Pranav2000-debug",
   linkedin: "https://www.linkedin.com/in/pranav-chandra-b8843818b/",
   resume: "/resume/Pranav-Resume_20260118_054457_0000.pdf",
+  initials: "PC",
 };
 
 export const navLinks: NavLink[] = [
@@ -28,20 +31,20 @@ export const navLinks: NavLink[] = [
   { label: "Contact", href: "#contact" },
 ];
 
-export const hero: Hero = {
+export const hero: HeroData = {
   eyebrow: "Software Engineer · Ahoy Labs · Remote",
   headline: "I build AI products end to end.",
   subline:
     "At Ahoy Labs I founded the web app for an AI data platform, harden its Python backend, built the company site and a computer-vision product site, and designed the spec-driven AI workflow my team ships with.",
   stack: ["TypeScript", "React", "Next.js", "Node", "Python", "FastAPI", "WebGL"],
   ctas: [
-    { label: "See the work", href: "#work" },
-    { label: "GitHub", href: siteData.github, external: true },
-    { label: "Resume", href: siteData.resume, external: true },
+    { label: "See the work", href: "#work", variant: "default" },
+    { label: "GitHub", href: siteData.github, external: true, variant: "outline" },
+    { label: "Resume", href: siteData.resume, external: true, variant: "ghost" },
   ],
 };
 
-export const buildCard: BuildCard = {
+export const buildCard: BuildCardData = {
   eyebrow: "[ what I actually build ]",
   headline: "AI products, from spec to shipped.",
   stats: [
@@ -63,7 +66,7 @@ export const buildCard: BuildCard = {
   ],
 };
 
-export const caseStudies: CaseStudy[] = [
+export const caseStudies: CaseStudyData[] = [
   {
     slug: "spec-driven-ai-plugin",
     title: "Spec-driven AI development workflow",
@@ -321,7 +324,7 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export const experience: ExperienceEntry[] = [
+export const experience: ExperienceEntryData[] = [
   {
     company: "Ahoy Labs",
     location: "Remote",
@@ -444,10 +447,27 @@ export const personalProjects: PersonalProject[] = [
   },
 ];
 
-export const contact: Contact = {
+export const contact: ContactData = {
   heading: "Let's talk",
   blurb: "Questions about the work, a project, or just saying hi. I read everything.",
+  emailLabel: "Prefer email?",
   email: siteData.email,
   linkedin: siteData.linkedin,
   github: siteData.github,
+};
+
+export const caseStudyPrivateLabel = "Company work · private";
+
+export const sections: Record<SectionKey, SectionCopy> = {
+  work: {
+    index: "01",
+    eyebrow: "Company work",
+    title: "Case studies",
+    description:
+      "Private company projects, described at architecture level. Scroll each one to watch the system get built.",
+  },
+  experience: { index: "02", eyebrow: "Experience", title: "Where I've worked" },
+  skills: { index: "03", eyebrow: "Skills", title: "What I work with" },
+  projects: { index: "04", eyebrow: "Personal projects", title: "Built on my own time" },
+  contact: { index: "05", eyebrow: "Contact", title: contact.heading, description: contact.blurb },
 };

@@ -6,11 +6,10 @@ import { AnimatePresence } from "motion/react";
 import { Menu, X } from "lucide-react";
 import Container from "@/components/shared/Container";
 import { Button } from "@/components/ui/button";
-import { navLinks, siteData } from "@/lib/data";
+import { siteData } from "@/lib/data";
+import NavLinks from "./NavLinks";
 
 const PANEL_ID = "mobile-nav";
-const linkClass =
-  "inline-flex h-11 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -33,23 +32,14 @@ export default function Navbar() {
         <a
           href="#top"
           aria-label={`${siteData.name}, back to top`}
-          className="inline-flex h-11 items-center rounded-md font-heading text-xl font-bold tracking-tight text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="inline-flex h-11 items-center rounded-md font-heading text-xl font-bold tracking-tight text-foreground focus-ring"
         >
-          PC
+          {siteData.initials}
           <span aria-hidden className="ml-0.5 mt-2 size-1.5 rounded-full bg-highlight" />
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
-          {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className={linkClass}>
-              {link.label}
-            </a>
-          ))}
-          <Button asChild variant="outline" size="lg" className="ml-2">
-            <a href={siteData.resume} target="_blank" rel="noopener noreferrer">
-              Resume
-            </a>
-          </Button>
+          <NavLinks className="ml-2" />
         </nav>
 
         <Button
@@ -78,16 +68,7 @@ export default function Navbar() {
             transition={{ duration: 0.2, ease: "easeOut" }}
           >
             <Container className="flex flex-col gap-1 py-4">
-              {navLinks.map((link) => (
-                <a key={link.href} href={link.href} className={linkClass} onClick={() => setOpen(false)}>
-                  {link.label}
-                </a>
-              ))}
-              <Button asChild variant="outline" size="lg" className="mt-2 w-fit">
-                <a href={siteData.resume} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-                  Resume
-                </a>
-              </Button>
+              <NavLinks className="mt-2 w-fit" onNavigate={() => setOpen(false)} />
             </Container>
           </m.nav>
         )}

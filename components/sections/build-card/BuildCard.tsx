@@ -1,4 +1,4 @@
-import type { BuildCard as BuildCardData } from "@/lib/types";
+import type { BuildCardData } from "@/lib/types";
 import MorphCard from "./MorphCard";
 
 type BuildCardProps = { data: BuildCardData };

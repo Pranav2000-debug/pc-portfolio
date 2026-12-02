@@ -1,31 +1,20 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useSyncExternalStore } from "react";
 import { useReducedMotion } from "motion/react";
 import { useCssColors } from "@/hooks/useCssColors";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 const SplashCursor = dynamic(() => import("@/components/effects/SplashCursor"), { ssr: false });
 
 // muted-foreground is the dim white: the canvas colour list has no per-colour intensity
 const TOKENS = ["--highlight", "--primary", "--muted-foreground"] as const;
 
-const COARSE = "(pointer: coarse)";
-const subscribeCoarse = (onChange: () => void) => {
-  const query = window.matchMedia(COARSE);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-};
-
 /** Fluid canvas behind the hero text. The wrapper is positioned so the canvas is confined to the hero. */
 export default function HeroFluid() {
   const colors = useCssColors(TOKENS);
   const reduced = useReducedMotion();
-  const coarse = useSyncExternalStore(
-    subscribeCoarse,
-    () => window.matchMedia(COARSE).matches,
-    () => false,
-  );
+  const coarse = useMediaQuery("(pointer: coarse)");
   if (!colors || reduced) return null;
 
   return (
