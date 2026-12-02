@@ -1,100 +1,97 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Link from "next/link";
-import { motion } from "motion/react";
-import { Menu, X, Download } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import * as m from "motion/react-m";
+import { AnimatePresence } from "motion/react";
+import { Menu, X } from "lucide-react";
+import Container from "@/components/shared/Container";
 import { Button } from "@/components/ui/button";
+import { navLinks, siteData } from "@/lib/data";
 
-const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#certifications", label: "Certifications" },
-  { href: "#contact", label: "Contact" },
-];
+const PANEL_ID = "mobile-nav";
+const linkClass =
+  "inline-flex h-11 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none";
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      buttonRef.current?.focus();
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-background/80 backdrop-blur-lg border-b border-border shadow-lg" : "bg-transparent"
-      }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2">
-            <motion.span className="text-2xl font-bold text-gradient" whileHover={{ scale: 1.05 }}>
-              PC
-            </motion.span>
-          </Link>
+    <header className="sticky top-0 z-50 border-b border-border bg-background/70 backdrop-blur-md">
+      <Container className="flex h-16 items-center justify-between">
+        <a
+          href="#top"
+          aria-label={`${siteData.name}, back to top`}
+          className="inline-flex h-11 items-center rounded-md font-heading text-xl font-bold tracking-tight text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+        >
+          PC
+          <span aria-hidden className="ml-0.5 mt-2 size-1.5 rounded-full bg-highlight" />
+        </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-muted-foreground hover:text-primary transition-colors duration-200 text-sm font-medium">
-                {link.label}
-              </Link>
-            ))}
-            <Button asChild size="sm" className="bg-primary hover:bg-teal-dark text-primary-foreground">
-              <a href="/resume/Pranav-Resume_20260118_054457_0000.pdf" download>
-                <Download className="w-4 h-4 mr-2" />
-                Resume
-              </a>
-            </Button>
-          </div>
+        <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
+          {navLinks.map((link) => (
+            <a key={link.href} href={link.href} className={linkClass}>
+              {link.label}
+            </a>
+          ))}
+          <Button asChild variant="outline" size="lg" className="ml-2">
+            <a href={siteData.resume} target="_blank" rel="noopener noreferrer">
+              Resume
+            </a>
+          </Button>
+        </nav>
 
-          {/* Mobile Menu Button */}
-          <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="md:hidden p-2 text-foreground">
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
+        <Button
+          ref={buttonRef}
+          variant="ghost"
+          size="icon-lg"
+          className="size-11 md:hidden"
+          aria-expanded={open}
+          aria-controls={PANEL_ID}
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? <X className="size-6" /> : <Menu className="size-6" />}
+        </Button>
+      </Container>
 
-        {/* Mobile Navigation */}
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden py-4 border-t border-border">
-            <div className="flex flex-col gap-4">
+      <AnimatePresence>
+        {open && (
+          <m.nav
+            id={PANEL_ID}
+            aria-label="Mobile"
+            className="absolute inset-x-0 top-full border-b border-border bg-background/95 backdrop-blur-md md:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+          >
+            <Container className="flex flex-col gap-1 py-4">
               {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-muted-foreground hover:text-primary transition-colors duration-200 text-sm font-medium">
+                <a key={link.href} href={link.href} className={linkClass} onClick={() => setOpen(false)}>
                   {link.label}
-                </Link>
+                </a>
               ))}
-              <Button asChild size="sm" className="w-fit bg-primary hover:bg-teal-dark text-primary-foreground">
-                <a href="/resume/Pranav-Resume_20260118_054457_0000.pdf" download>
-                  <Download className="w-4 h-4 mr-2" />
+              <Button asChild variant="outline" size="lg" className="mt-2 w-fit">
+                <a href={siteData.resume} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
                   Resume
                 </a>
               </Button>
-            </div>
-          </motion.div>
+            </Container>
+          </m.nav>
         )}
-      </div>
-    </motion.nav>
+      </AnimatePresence>
+    </header>
   );
 }

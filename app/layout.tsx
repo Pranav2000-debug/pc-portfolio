@@ -1,30 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import Providers from "@/components/providers/Providers";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"] });
+const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"] });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = "Pranav Chandra | Software Engineer";
+const description =
+  "Software engineer at Ahoy Labs building AI products end to end. TypeScript, React, Next.js, Node and Python.";
 
 export const metadata: Metadata = {
-  title: "Pranav Chandra | Full-Stack Developer",
-  description:
-    "Full-stack developer specializing in Node.js, React, Next.js, and modern web technologies. Building scalable, performant applications.",
-  keywords: ["Full-Stack Developer", "Node.js", "React", "Next.js", "TypeScript", "MongoDB", "PostgreSQL"],
+  title,
+  description,
+  keywords: ["Software Engineer", "AI products", "TypeScript", "React", "Next.js", "Node.js", "Python"],
   authors: [{ name: "Pranav Chandra" }],
-  openGraph: {
-    title: "Pranav Chandra | Full-Stack Developer",
-    description: "Full-stack developer specializing in Node.js, React, Next.js, and modern web technologies.",
-    type: "website",
-  },
+  openGraph: { title, description, type: "website" },
 };
 
 export default function RootLayout({
@@ -34,10 +28,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}>
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+      <body
+        className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased bg-background text-foreground`}
+      >
+        <Providers>
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+        </Providers>
       </body>
     </html>
   );

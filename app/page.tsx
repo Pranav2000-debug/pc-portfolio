@@ -1,40 +1,24 @@
-import { Suspense } from "react";
-import Hero from "@/components/sections/Hero";
-import About from "@/components/sections/About";
-import Skills from "@/components/sections/Skills";
-import Experience from "@/components/sections/Experience";
-import Projects from "@/components/sections/Projects";
-import Certifications from "@/components/sections/Certifications";
-import Contact from "@/components/sections/Contact";
-import { ProjectsSkeleton, ContactSkeleton, SectionSkeleton } from "@/components/ui/skeletons";
+import Hero from "@/components/sections/hero/Hero";
+import BuildCard from "@/components/sections/build-card/BuildCard";
+import CaseStudies from "@/components/sections/case-studies/CaseStudies";
+import Experience from "@/components/sections/experience/Experience";
+import Skills from "@/components/sections/skills/Skills";
+import Projects from "@/components/sections/projects/Projects";
+import Contact from "@/components/sections/contact/Contact";
+import SignalLine from "@/components/shared/SignalLine";
+import { buildCard } from "@/lib/data";
 
 export default function Home() {
   return (
     <>
-      {/* Critical above-the-fold content - loads immediately */}
+      <SignalLine />
       <Hero />
-      <About />
-
-      {/* Below-the-fold content - can be streamed */}
-      <Suspense fallback={<SectionSkeleton />}>
-        <Skills />
-      </Suspense>
-
-      <Suspense fallback={<SectionSkeleton />}>
-        <Experience />
-      </Suspense>
-
-      <Suspense fallback={<ProjectsSkeleton />}>
-        <Projects />
-      </Suspense>
-
-      <Suspense fallback={<SectionSkeleton />}>
-        <Certifications />
-      </Suspense>
-
-      <Suspense fallback={<ContactSkeleton />}>
-        <Contact />
-      </Suspense>
+      <BuildCard data={buildCard} />
+      <CaseStudies />
+      <Experience />
+      <Skills />
+      <Projects />
+      <Contact />
     </>
   );
 }

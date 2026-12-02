@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-import { contactData } from "@/lib/data";
+import { siteData } from "@/lib/data";
 
 // Rate limiting lives in the Vercel WAF (one rule on /api/contact), not in code:
 // in-memory counters don't hold across serverless instances.
@@ -65,7 +65,7 @@ export async function POST(request: NextRequest) {
   try {
     await transporter.sendMail({
       from: process.env.EMAIL_USER,
-      to: contactData.email,
+      to: siteData.email,
       replyTo: fields.email,
       subject: `Portfolio Contact: ${fields.subject}`,
       text: `Name: ${fields.name}\nEmail: ${fields.email}\nSubject: ${fields.subject}\n\n${fields.message}`,
