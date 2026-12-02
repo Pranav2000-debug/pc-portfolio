@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { IconBrandGithub as Github, IconBrandLinkedin as Linkedin } from "@tabler/icons-react";
 import { Separator } from "@/components/ui/separator";
 
 const socialLinks = [

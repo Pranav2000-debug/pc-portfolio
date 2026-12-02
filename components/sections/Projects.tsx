@@ -7,7 +7,8 @@ import { projectsData } from "@/lib/data";
 import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Github, Clock, CheckCircle, ZoomIn } from "lucide-react";
+import { ExternalLink, Clock, CheckCircle, ZoomIn } from "lucide-react";
+import { IconBrandGithub as Github } from "@tabler/icons-react";
 
 const ProjectHeader = ({ project, onHover }: { project: (typeof projectsData)[0]; onHover: (show: boolean, rect?: DOMRect) => void }) => {
   const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {

@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   reactCompiler: true,
+  // Next's agent rules live in CLAUDE.md instead of a generated AGENTS.md block.
+  agentRules: false,
 };
 
 export default nextConfig;

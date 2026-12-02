@@ -7,7 +7,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, MapPin, Github, Linkedin, Send, CheckCircle, AlertCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle } from "lucide-react";
+import { IconBrandGithub as Github, IconBrandLinkedin as Linkedin } from "@tabler/icons-react";
 
 type FormState = "idle" | "loading" | "success" | "error";
 
@@ -18,6 +19,7 @@ export default function Contact() {
     email: "",
     subject: "",
     message: "",
+    website: "",
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -37,7 +39,7 @@ export default function Contact() {
 
       if (response.ok) {
         setFormState("success");
-        setFormData({ name: "", email: "", subject: "", message: "" });
+        setFormData({ name: "", email: "", subject: "", message: "", website: "" });
         setTimeout(() => setFormState("idle"), 5000);
       } else {
         setFormState("error");
@@ -140,6 +142,17 @@ export default function Contact() {
             <Card className="bg-card border-border">
               <CardContent className="p-6">
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {/* Honeypot: hidden from people and screen readers, bots fill it and the API drops the request */}
+                  <input
+                    type="text"
+                    name="website"
+                    value={formData.website}
+                    onChange={handleChange}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="absolute -left-[9999px] h-0 w-0 opacity-0"
+                  />
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
@@ -151,6 +164,7 @@ export default function Contact() {
                         value={formData.name}
                         onChange={handleChange}
                         placeholder="Your name"
+                        maxLength={100}
                         required
                         className="bg-secondary border-border focus:border-primary"
                       />
@@ -166,6 +180,7 @@ export default function Contact() {
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="your@email.com"
+                        maxLength={200}
                         required
                         className="bg-secondary border-border focus:border-primary"
                       />
@@ -182,6 +197,7 @@ export default function Contact() {
                       value={formData.subject}
                       onChange={handleChange}
                       placeholder="What's this about?"
+                      maxLength={200}
                       required
                       className="bg-secondary border-border focus:border-primary"
                     />
@@ -198,6 +214,7 @@ export default function Contact() {
                       onChange={handleChange}
                       placeholder="Tell me about your project..."
                       rows={5}
+                      maxLength={5000}
                       required
                       className="bg-secondary border-border focus:border-primary resize-none"
                     />
