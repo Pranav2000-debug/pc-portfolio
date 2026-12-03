@@ -7,8 +7,7 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 const SplashCursor = dynamic(() => import("@/components/effects/SplashCursor"), { ssr: false });
 
-// muted-foreground is the dim white: the canvas colour list has no per-colour intensity
-const TOKENS = ["--highlight", "--primary", "--muted-foreground"] as const;
+const TOKENS = ["--highlight", "--highlight-deep"] as const;
 
 /** Fluid canvas behind the hero text. The wrapper is positioned so the canvas is confined to the hero. */
 export default function HeroFluid() {
@@ -29,9 +28,9 @@ export default function HeroFluid() {
         trail={1.6}
         clickSplash={coarse}
         rainbow={false}
-        colors={[colors["--highlight"], colors["--primary"], colors["--muted-foreground"]]}
+        colors={[colors["--highlight"], colors["--highlight-deep"]]}
         colorSpeed={0.4}
-        intensity={0.5}
+        intensity={0.7}
         shading={0.6}
         glow={0.1}
         quality="medium"

@@ -2,7 +2,7 @@ export type Cta = {
   label: string;
   href: string;
   external?: boolean;
-  variant: "default" | "outline" | "ghost";
+  variant: "default" | "highlight" | "outline" | "ghost";
 };
 
 export type SiteData = {

@@ -58,7 +58,7 @@ export const hero: HeroData = {
     "Playwright",
   ],
   ctas: [
-    { label: "See the work", href: "#work", variant: "default" },
+    { label: "See the work", href: "#work", variant: "highlight" },
     { label: "Resume", href: siteData.resume, external: true, variant: "ghost" },
   ],
 };

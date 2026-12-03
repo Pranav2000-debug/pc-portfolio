@@ -35,7 +35,7 @@ export default function Hero() {
             <p className="max-w-[46ch] text-lead text-muted-foreground">
               {hero.pitch.map((seg, i) =>
                 seg.em ? (
-                  <em key={i} className="font-medium text-foreground not-italic">
+                  <em key={i} className="font-medium text-highlight not-italic">
                     {seg.text}
                   </em>
                 ) : (
