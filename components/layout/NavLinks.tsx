@@ -2,10 +2,10 @@ import Link from "next/link";
 import ExternalLink from "@/components/shared/ExternalLink";
 import { navLinks, siteData } from "@/lib/data";
 import { cn } from "@/lib/utils";
-import FlyArrow from "@/components/shared/FlyArrow";
+import SwapArrow from "@/components/shared/SwapArrow";
 
 const linkClass =
-  "group inline-flex h-11 items-center rounded-md text-small text-foreground transition-opacity hover:opacity-70 focus-ring";
+  "group/swap inline-flex h-11 items-center rounded-md text-small text-foreground transition-opacity hover:opacity-70 focus-ring";
 
 type NavLinksProps = {
   /** Applied to every link, for the desktop bar versus the mobile panel. */
@@ -23,7 +23,7 @@ export default function NavLinks({ className, onNavigate }: NavLinksProps) {
       ))}
       <ExternalLink href={siteData.resume} data-cursor="link" className={cn(linkClass, className)} onClick={onNavigate}>
         Resume
-        <FlyArrow className="ml-1.5" />
+        <SwapArrow className="ml-1.5" />
       </ExternalLink>
     </>
   );
