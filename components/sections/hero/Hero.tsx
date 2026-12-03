@@ -19,8 +19,8 @@ export default function Hero() {
       <div className="relative z-1 px-(--gutter)">
         <WarpName
           lines={hero.nameLines}
-          className="hero-name font-heading text-display font-bold"
-          lineClassNames={["overflow-hidden pb-[0.04em]", "overflow-hidden pb-[0.04em] md:pl-[12vw]"]}
+          className="font-heading text-display font-bold"
+          lineClassNames={["", "md:pl-[12vw]"]}
         />
 
         <div className="hero-meta mt-[5vh] mb-[7vh] grid grid-cols-1 items-start gap-y-6 md:grid-cols-12 md:gap-x-4">

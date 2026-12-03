@@ -43,7 +43,7 @@ export default function WarpName({ lines, className, lineClassNames, options }: 
       ref={ref}
       aria-label={lines.join(" ")}
       data-warp={on ? "on" : undefined}
-      className={cn("relative data-[warp=on]:[&_.ch]:text-transparent", className)}
+      className={cn("relative [&_.ch]:transition-colors [&_.ch]:duration-700 data-[warp=on]:[&_.ch]:text-transparent", className)}
     >
       {lines.map((line, i) => (
         <span key={i} className={cn("line block", lineClassNames?.[i])}>
