@@ -3,8 +3,8 @@
 Personal site of Pranav Chandra, Software Engineer at Ahoy Labs. Live at
 [pc-portfolio-ashen.vercel.app](https://pc-portfolio-ashen.vercel.app).
 
-The page reads as a system being built while you scroll: a fluid hero, a scroll-morph card, case studies whose
-architecture diagrams draw themselves step by step, and a signal line that runs from the top of the page to contact.
+A name hero with a WebGL warp lens over a cursor-driven fluid, a scroll-morph card, a work index with live diagram
+previews, and case study pages whose architecture diagrams draw themselves as you scroll.
 
 ## Stack
 
@@ -17,15 +17,16 @@ architecture diagrams draw themselves step by step, and a signal line that runs 
 ## Structure
 
 ```
-app/                     layout, page, globals.css (tokens), api/contact
+app/                     layout, page, work/[slug] (case studies), globals.css (tokens), api/contact
 components/
   layout/                Navbar, Footer
   sections/<name>/       one folder per page section
-  shared/                Section, SectionHeader, Container, Chip, DecodeText, SignalLine
+  shared/                Section, SectionHeader, Container, Cursor, GridFrame, Magnetic, SwapIcon, Reveal, ...
   ui/                    shadcn primitives (button, badge, card, input, textarea)
-  effects/               SplashCursor, Dither (vendor) and their lazy wrappers
+  effects/               SplashCursor, Dither (vendor), WarpName + warp/ (raw WebGL2 port of WarpText)
+  work/                  case study page pieces: ArchitectureDiagram, CaseStudyStory, StepList
   providers/             MotionProvider, SmoothScroll
-hooks/                   useCssColors (theme tokens for WebGL)
+hooks/                   useCssColors (theme tokens for WebGL), useMediaQuery
 lib/                     data.ts (all content), types.ts, utils.ts
 scripts/                 check-bundle-size.mjs
 ```
