@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as m from "motion/react-m";
-import { AnimatePresence } from "motion/react";
+import { AnimatePresence, useMotionValueEvent, useScroll } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteData } from "@/lib/data";
+import { cn } from "@/lib/utils";
 import NavLinks from "./NavLinks";
 
 const PANEL_ID = "mobile-nav";
@@ -13,6 +14,17 @@ const PANEL_ID = "mobile-nav";
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const [hidden, setHidden] = useState(false);
+  const [glass, setGlass] = useState(false);
+  const { scrollY } = useScroll();
+
+  // Hide on scroll down once past the hero, reveal on any scroll up; glass once the page has moved.
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const heroEnd = document.getElementById("top")?.offsetHeight ?? window.innerHeight;
+    const previous = scrollY.getPrevious() ?? 0;
+    setGlass(y > 24);
+    setHidden(y > previous && y > heroEnd - 72);
+  });
 
   useEffect(() => {
     if (!open) return;
@@ -27,8 +39,15 @@ export default function Navbar() {
 
   return (
     <>
-      {/* The blend sits on the bar only: the opaque mobile panel must not be inverted */}
-      <header className="fixed inset-x-0 top-0 z-50 flex h-[72px] items-center justify-between px-(--gutter) text-foreground mix-blend-difference">
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 flex h-[72px] items-center justify-between border-b px-(--gutter) text-foreground transition-[translate,background-color,border-color,backdrop-filter] duration-500 ease-signal",
+          glass || open
+            ? "border-foreground/10 bg-background/70 backdrop-blur-2xl backdrop-saturate-150"
+            : "border-transparent bg-transparent",
+          hidden && !open && "-translate-y-full focus-within:translate-y-0",
+        )}
+      >
         <a
           href="#top"
           data-cursor="link"
