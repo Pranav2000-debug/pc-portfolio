@@ -37,8 +37,10 @@ export const hero: HeroData = {
   now: "Currently at Ahoy Labs",
   pitch: [
     { text: "I build " },
-    { text: "backend services and the products on top of them", em: true },
-    { text: ": tenant-safe APIs, queues and events, and typed contracts all the way to a fast UI. Spec first, then ship." },
+    { text: "the layer where products meet their services", em: true },
+    {
+      text: ": frontend architecture, typed API contracts, and the Node and Python services behind them. I break large system designs into clear plans, choose the patterns, and carry them through to production.",
+    },
   ],
   stack: [
     "TypeScript",
@@ -241,8 +243,8 @@ export const caseStudies: CaseStudyData[] = [
       {
         title: "Breakdown",
         lines: [
-          "Site: static, fast, persuasive.",
-          "Console: sign-in, live data and many teams' APIs behind one front.",
+          "Took the platform's full architecture plan and broke the console out of it: scope, services, sign-in, contracts.",
+          "Site: static, fast, persuasive. Console: live data and many teams' APIs behind one front.",
         ],
       },
       {
