@@ -37,10 +37,8 @@ export const hero: HeroData = {
   now: "Currently at Ahoy Labs",
   pitch: [
     { text: "I build " },
-    { text: "product systems across the stack", em: true },
-    {
-      text: ": typed frontends, Node and Python services, and the queues, caches and events between them. At home in system design, from Redis pub/sub to outbox patterns and push vs pull delivery.",
-    },
+    { text: "backend services and the products on top of them", em: true },
+    { text: ": tenant-safe APIs, queues and events, and typed contracts all the way to a fast UI. Spec first, then ship." },
   ],
   stack: [
     "TypeScript",
@@ -344,7 +342,7 @@ export const skillTiers: SkillTier[] = [
     id: "work-in",
     title: "Work in",
     description: "Used on the job, picked up as needed.",
-    skills: ["Python", "FastAPI", "PostgreSQL", "Redis", "Pub/Sub", "Docker", "CI/CD pipelines", "WebGL"],
+    skills: ["Python", "FastAPI", "Express", "PostgreSQL", "MongoDB", "Redis", "Pub/Sub", "Docker", "CI/CD pipelines"],
   },
   {
     id: "practice",
@@ -357,7 +355,7 @@ export const skillTiers: SkillTier[] = [
       "Caching and rate limiting",
       "Spec-driven development",
       "AI-assisted development (Claude Code)",
-      "Testing (Vitest, Playwright)",
+      "Testing (Vitest, Playwright, pytest)",
       "Performance budgets",
     ],
   },

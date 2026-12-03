@@ -13,7 +13,7 @@ const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subset
 
 const title = "Pranav Chandra | Full-stack & platform engineer";
 const description =
-  "Full-stack and platform engineer building product systems across the stack: typed frontends, Node and Python services, queues, caches and event-driven backends.";
+  "Full-stack and platform engineer. I build backend services and the products on top of them: tenant-safe APIs, queues and events, and typed contracts all the way to a fast UI.";
 
 export const metadata: Metadata = {
   title,
