@@ -29,17 +29,23 @@ export default function SectionHeader({ index, eyebrow, title, description, clas
         className="col-span-12 font-heading text-h2 font-bold md:col-span-7 md:col-start-3"
       >
         {splitLines(title).map((line, i) => (
-          <span key={line} aria-hidden className="block overflow-hidden pb-[0.06em]">
+          // The mask is observed, not the shifted line: a line translated out of its overflow box never intersects.
+          <m.span
+            key={line}
+            aria-hidden
+            className="block overflow-hidden pb-[0.06em]"
+            initial="hidden"
+            whileInView="shown"
+            viewport={{ once: true, amount: 0.6 }}
+          >
             <m.span
               className="inline-block"
-              initial={{ y: "105%" }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true, amount: 0.6 }}
+              variants={{ hidden: { y: "105%" }, shown: { y: 0 } }}
               transition={{ duration: 1, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
             >
               {line}
             </m.span>
-          </span>
+          </m.span>
         ))}
       </h2>
       {description && (
