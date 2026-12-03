@@ -6,8 +6,9 @@ import { cn } from "@/lib/utils";
 import type { SkillTier } from "@/lib/types";
 
 const accent: Record<SkillTier["id"], { top: string; marker: string }> = {
-  deep: { top: "border-t-primary", marker: "bg-primary" },
-  "work-in": { top: "border-t-input", marker: "bg-input" },
+  frontend: { top: "border-t-primary", marker: "bg-primary" },
+  backend: { top: "border-t-primary", marker: "bg-primary" },
+  data: { top: "border-t-input", marker: "bg-input" },
   practice: { top: "border-t-highlight", marker: "bg-highlight" },
 };
 

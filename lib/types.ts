@@ -90,7 +90,7 @@ export type ExperienceEntryData = {
 };
 
 export type SkillTier = {
-  id: "deep" | "work-in" | "practice";
+  id: "frontend" | "backend" | "data" | "practice";
   title: string;
   description: string;
   skills: string[];
