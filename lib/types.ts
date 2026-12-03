@@ -8,6 +8,7 @@ export type Cta = {
 export type SiteData = {
   name: string;
   role: string;
+  title: string;
   company: string;
   location: string;
   email: string;
@@ -19,10 +20,13 @@ export type SiteData = {
 
 export type NavLink = { label: string; href: string };
 
+export type PitchSegment = { text: string; em?: boolean };
+
 export type HeroData = {
-  eyebrow: string;
-  headline: string;
-  subline: string;
+  nameLines: [string, string];
+  role: string;
+  now: string;
+  pitch: PitchSegment[];
   stack: string[];
   ctas: Cta[];
 };
@@ -62,10 +66,11 @@ export type CaseStudyData = {
   slug: string;
   title: string;
   label: string;
+  kind: string;
+  year: string;
+  previewCaption: string;
   role: string;
   period: string;
-  privacy: "private" | "live";
-  liveUrl?: string;
   summary: string;
   steps: [CaseStep, CaseStep, CaseStep, CaseStep];
   stack: string[];
@@ -91,16 +96,12 @@ export type SkillTier = {
   skills: string[];
 };
 
-export type PersonalProject = {
+export type SideProject = {
   title: string;
-  subtitle: string;
-  status: "ongoing" | "completed";
-  description: string;
-  highlights: string[];
-  stack: string[];
-  liveUrl?: string;
-  githubUrl: string;
-  image: string;
+  kind: string;
+  year: string;
+  href: string;
+  github: string;
 };
 
 export type ContactData = {
@@ -119,4 +120,4 @@ export type SectionCopy = {
   description?: string;
 };
 
-export type SectionKey = "work" | "experience" | "skills" | "projects" | "contact";
+export type SectionKey = "work" | "experience" | "skills" | "contact";

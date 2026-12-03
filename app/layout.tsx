@@ -4,14 +4,16 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Providers from "@/components/providers/Providers";
+import GridFrame from "@/components/shared/GridFrame";
+import Cursor from "@/components/shared/Cursor";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"] });
 const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"] });
 
-const title = "Pranav Chandra | Software Engineer";
+const title = "Pranav Chandra | Full-stack & platform engineer";
 const description =
-  "Software engineer at Ahoy Labs building AI products end to end. TypeScript, React, Next.js, Node and Python.";
+  "Full-stack and platform engineer. I build web apps, the APIs behind them, and the tooling that keeps a team shipping. TypeScript, React, Next.js, Node and Python.";
 
 export const metadata: Metadata = {
   title,
@@ -38,6 +40,8 @@ export default function RootLayout({
           >
             Skip to content
           </a>
+          <GridFrame />
+          <Cursor />
           <Navbar />
           <main id="main">{children}</main>
           <Footer />

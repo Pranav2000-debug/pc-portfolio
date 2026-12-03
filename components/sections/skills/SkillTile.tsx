@@ -41,11 +41,11 @@ export default function SkillTile({ tier }: { tier: SkillTier }) {
       />
       <div className="relative p-6">
         <m.div variants={reveal} transition={{ duration: 0.3 }}>
-          <h3 className="flex items-center gap-2 font-heading text-xl font-semibold text-foreground">
+          <h3 className="flex items-center gap-2 font-heading text-title font-semibold text-foreground">
             <span aria-hidden className={cn("size-2 rounded-full", marker)} />
             {tier.title}
           </h3>
-          <p className="mt-2 text-muted-foreground">{tier.description}</p>
+          <p className="mt-2 text-small text-muted-foreground">{tier.description}</p>
         </m.div>
         <ul className="mt-5 flex flex-wrap gap-2">
           {tier.skills.map((skill) => (

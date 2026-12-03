@@ -8,13 +8,15 @@ export default function Experience() {
   return (
     <Section id="experience" tier="base">
       <SectionHeader {...sections.experience} />
-      <ol className="ml-1.5 max-w-3xl space-y-14 border-l border-border">
-        {experience.map((entry) => (
-          <Reveal key={entry.company} as="li" inView>
-            <ExperienceEntry entry={entry} />
-          </Reveal>
-        ))}
-      </ol>
+      <div className="grid grid-cols-12 gap-x-4">
+        <ol className="col-span-12 ml-1.5 space-y-16 border-l border-border md:col-span-8 md:col-start-3">
+          {experience.map((entry) => (
+            <Reveal key={entry.company} as="li" inView>
+              <ExperienceEntry entry={entry} />
+            </Reveal>
+          ))}
+        </ol>
+      </div>
     </Section>
   );
 }

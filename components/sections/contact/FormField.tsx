@@ -44,7 +44,7 @@ export default function FormField({
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-sm font-medium text-foreground">
+      <label htmlFor={id} className="font-mono text-label uppercase text-muted-foreground">
         {label}
         <span aria-hidden className="ml-1 text-highlight">
           *
@@ -56,7 +56,7 @@ export default function FormField({
         <Input {...shared} type={type} className="h-11" />
       )}
       {error && (
-        <p id={errorId} className="flex items-center gap-1.5 text-sm text-destructive">
+        <p id={errorId} className="flex items-center gap-1.5 text-small text-destructive">
           <CircleAlert aria-hidden className="size-4 shrink-0" />
           {error}
         </p>

@@ -1,3 +1,6 @@
+"use client";
+
+import * as m from "motion/react-m";
 import { cn } from "@/lib/utils";
 
 type SectionHeaderProps = {
@@ -8,14 +11,42 @@ type SectionHeaderProps = {
   className?: string;
 };
 
+function splitLines(title: string): string[] {
+  const words = title.split(" ");
+  if (words.length < 2) return [title];
+  const cut = Math.ceil(words.length / 2);
+  return [words.slice(0, cut).join(" "), words.slice(cut).join(" ")];
+}
+
 export default function SectionHeader({ index, eyebrow, title, description, className }: SectionHeaderProps) {
   return (
-    <header className={cn("mb-12 max-w-2xl", className)}>
-      <p className="font-mono text-sm uppercase tracking-widest text-highlight">
+    <header className={cn("mb-[6vh] grid grid-cols-12 items-end gap-x-4 gap-y-6", className)}>
+      <p className="col-span-12 font-mono text-label uppercase text-highlight md:col-span-2">
         {index} · {eyebrow}
       </p>
-      <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{title}</h2>
-      {description && <p className="mt-4 text-lg text-muted-foreground">{description}</p>}
+      <h2
+        aria-label={title}
+        className="col-span-12 font-heading text-h2 font-bold md:col-span-7 md:col-start-3"
+      >
+        {splitLines(title).map((line, i) => (
+          <span key={line} aria-hidden className="block overflow-hidden pb-[0.06em]">
+            <m.span
+              className="inline-block"
+              initial={{ y: "105%" }}
+              whileInView={{ y: 0 }}
+              viewport={{ once: true, amount: 0.6 }}
+              transition={{ duration: 1, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {line}
+            </m.span>
+          </span>
+        ))}
+      </h2>
+      {description && (
+        <p className="col-span-12 max-w-[46ch] text-lead text-muted-foreground md:col-span-3 md:col-start-10">
+          {description}
+        </p>
+      )}
     </header>
   );
 }

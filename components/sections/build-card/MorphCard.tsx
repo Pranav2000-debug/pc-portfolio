@@ -28,7 +28,8 @@ export default function MorphCard({ data }: MorphCardProps) {
   const tileOpacity = useTransform(open, [0, 0.2], [1, 0]);
   const contentOpacity = useTransform(p, [0.3, 0.4, 0.6, 0.7], [0, 1, 1, 0]);
   const contentY = useTransform(p, [0.3, 0.4, 0.6, 0.7], [24, 0, 0, -24]);
-  const rulerProgress = useTransform(p, [0.3, 0.5], [0, 1]);
+  // Spans the whole open phase so the ticks glide; the live tick settles centred as the card starts to close.
+  const rulerProgress = useTransform(p, [0.35, 0.65], [0, 1], { ease: easeInOut });
 
   return (
     <div ref={ref} className="h-full">
@@ -59,8 +60,8 @@ export default function MorphCard({ data }: MorphCardProps) {
             >
               <div className="flex flex-col gap-10 px-6 sm:px-10 lg:px-14">
                 <div className="flex flex-col gap-4">
-                  <p className="font-mono text-sm text-highlight">{data.eyebrow}</p>
-                  <h2 className="max-w-3xl text-balance font-heading text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-7xl">
+                  <p className="font-mono text-label uppercase text-highlight">{data.eyebrow}</p>
+                  <h2 className="max-w-3xl text-balance font-heading text-h2 font-bold text-foreground">
                     {data.headline}
                   </h2>
                 </div>

@@ -118,7 +118,7 @@ export default function ContactForm() {
           ))}
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <Button type="submit" size="lg" disabled={loading} className="w-full sm:w-auto">
+            <Button type="submit" size="lg" disabled={loading} className="w-full rounded-full px-8 sm:w-auto">
               {loading ? (
                 <>
                   <LoaderCircle aria-hidden className="animate-spin motion-reduce:animate-none" />
@@ -131,7 +131,7 @@ export default function ContactForm() {
                 </>
               )}
             </Button>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-small text-muted-foreground">
               <span aria-hidden className="text-highlight">
                 *
               </span>{" "}
@@ -139,7 +139,7 @@ export default function ContactForm() {
             </p>
           </div>
 
-          <div role="status" aria-live="polite" className="min-h-6 text-sm">
+          <div role="status" aria-live="polite" className="min-h-6 text-small">
             {status === "success" && (
               <p className="flex items-center gap-2 text-highlight">
                 <CircleCheck aria-hidden className="size-4 shrink-0" />

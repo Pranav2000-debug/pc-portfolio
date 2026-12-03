@@ -24,7 +24,7 @@ export default function StepList({ steps, activeStep }: StepListProps) {
               <p className={cn("font-mono text-sm tracking-widest", activeStep === i ? "text-highlight" : "text-muted-foreground")}>
                 {String(i + 1).padStart(2, "0")}
               </p>
-              <h4 className="mt-2 font-heading text-2xl font-bold tracking-tight text-foreground">{step.title}</h4>
+              <h2 className="mt-2 font-heading text-title font-bold text-foreground">{step.title}</h2>
               <div className="mt-4 max-w-md space-y-3 text-base text-muted-foreground">
                 {step.lines.map((line) => (
                   <p key={line}>{line}</p>

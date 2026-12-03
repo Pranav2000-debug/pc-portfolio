@@ -30,7 +30,7 @@ export default function TimelineRuler({ ticks, progress }: TimelineRulerProps) {
       <p className="sr-only">{describe(ticks)}</p>
       <div
         aria-hidden
-        className="relative h-28 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_14%,black_86%,transparent)]"
+        className="relative h-32 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_28%,black_72%,transparent)]"
       >
         <m.div
           style={{ x, width: ticks.length * TICK_WIDTH }}
@@ -49,7 +49,7 @@ export default function TimelineRuler({ ticks, progress }: TimelineRulerProps) {
               >
                 <span
                   className={cn(
-                    "absolute -top-8 flex h-8 items-center font-mono text-xs uppercase tracking-wide",
+                    "absolute -top-8 flex h-8 items-center whitespace-nowrap font-mono text-label uppercase",
                     tick.live ? "text-highlight" : "text-foreground",
                   )}
                 >
@@ -69,13 +69,13 @@ export default function TimelineRuler({ ticks, progress }: TimelineRulerProps) {
                 />
                 <span
                   className={cn(
-                    "mt-2 font-mono text-xs",
+                    "mt-2 font-mono text-label",
                     tick.live ? "text-highlight" : "text-muted-foreground",
                   )}
                 >
                   {tick.month}
                 </span>
-                <span className="font-mono text-[10px] text-muted-foreground">{showYear ? tick.year : ""}</span>
+                <span className="font-mono text-label text-muted-foreground">{showYear ? tick.year : ""}</span>
               </div>
             );
           })}

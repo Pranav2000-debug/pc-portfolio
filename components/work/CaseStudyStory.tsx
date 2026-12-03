@@ -5,12 +5,12 @@ import { useInView, useMotionValueEvent, useReducedMotion, useScroll } from "mot
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import type { CaseStudyData } from "@/lib/types";
 import ArchitectureDiagram from "./ArchitectureDiagram";
-import CaseStudyHeader from "./CaseStudyHeader";
 import StepList from "./StepList";
 
-type CaseStudyProps = { study: CaseStudyData; privateLabel: string };
+type CaseStudyStoryProps = { study: CaseStudyData };
 
-export default function CaseStudy({ study, privateLabel }: CaseStudyProps) {
+/** Sticky diagram beside the four-step story on desktop; stacked and drawn on enter below lg. */
+export default function CaseStudyStory({ study }: CaseStudyStoryProps) {
   const isDesktop = useMediaQuery("(min-width: 1024px)");
   const reduce = useReducedMotion();
   const stepsRef = useRef<HTMLDivElement>(null);
@@ -28,16 +28,13 @@ export default function CaseStudy({ study, privateLabel }: CaseStudyProps) {
   const diagramStep = isDesktop ? active : entered ? study.steps.length - 1 : -1;
 
   return (
-    <article aria-labelledby={`${study.slug}-title`} className="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-x-12 lg:gap-y-16">
-      <div className="lg:col-span-2">
-        <CaseStudyHeader study={study} privateLabel={privateLabel} />
-      </div>
-      <div ref={diagramRef} className="min-w-0 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-2 lg:self-start">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-x-12">
+      <div ref={diagramRef} className="min-w-0 lg:sticky lg:top-24 lg:col-start-2 lg:self-start">
         <ArchitectureDiagram diagram={study.diagram} activeStep={diagramStep} sequential={!isDesktop} />
       </div>
-      <div ref={stepsRef} className="min-w-0 lg:col-start-1 lg:row-start-2">
+      <div ref={stepsRef} className="min-w-0 lg:col-start-1 lg:row-start-1">
         <StepList steps={study.steps} activeStep={isDesktop && !reduce ? active : null} />
       </div>
-    </article>
+    </div>
   );
 }

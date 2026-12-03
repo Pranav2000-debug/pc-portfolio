@@ -5,9 +5,9 @@ import type {
   ExperienceEntryData,
   HeroData,
   NavLink,
-  PersonalProject,
   SectionCopy,
   SectionKey,
+  SideProject,
   SiteData,
   SkillTier,
 } from "./types";
@@ -15,6 +15,7 @@ import type {
 export const siteData: SiteData = {
   name: "Pranav Chandra",
   role: "Software Engineer",
+  title: "Full-stack & platform engineer",
   company: "Ahoy Labs",
   location: "Remote",
   email: "pranav.ch410@gmail.com",
@@ -25,18 +26,36 @@ export const siteData: SiteData = {
 };
 
 export const navLinks: NavLink[] = [
-  { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "/#work" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const hero: HeroData = {
-  eyebrow: "Software Engineer · Ahoy Labs · Remote",
-  headline: "I build AI products end to end.",
-  subline:
-    "At Ahoy Labs I founded the web app for an AI data platform, harden its Python backend, built the company site and a computer-vision product site, and designed the spec-driven AI workflow my team ships with.",
-  stack: ["TypeScript", "React", "Next.js", "Node", "Python", "FastAPI", "WebGL"],
+  nameLines: ["Pranav", "Chandra"],
+  role: "Full-stack & platform engineer.",
+  now: "Currently at Ahoy Labs",
+  pitch: [
+    { text: "I build " },
+    { text: "web apps and the APIs behind them", em: true },
+    {
+      text: ", and the tooling that keeps a team shipping. TypeScript and Node by default, Python when the job needs it.",
+    },
+  ],
+  stack: [
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "Redis",
+    "Docker",
+    "WebGL",
+    "Vitest",
+    "Playwright",
+  ],
   ctas: [
     { label: "See the work", href: "#work", variant: "default" },
     { label: "GitHub", href: siteData.github, external: true, variant: "outline" },
@@ -45,12 +64,12 @@ export const hero: HeroData = {
 };
 
 export const buildCard: BuildCardData = {
-  eyebrow: "[ what I actually build ]",
-  headline: "AI products, from spec to shipped.",
+  eyebrow: "[ how I work ]",
+  headline: "From spec to shipped.",
   stats: [
-    { value: "4", label: "products shipped or in flight" },
+    { value: "3", label: "products I've built on" },
     { value: "2", label: "sides of the stack" },
-    { value: "1", label: "AI dev workflow my team uses" },
+    { value: "1", label: "dev workflow my team uses" },
   ],
   timeline: [
     { month: "Mar", year: 2026, marker: "intern" },
@@ -69,11 +88,13 @@ export const buildCard: BuildCardData = {
 export const caseStudies: CaseStudyData[] = [
   {
     slug: "spec-driven-ai-plugin",
-    title: "Spec-driven AI development workflow",
+    title: "Spec-driven AI dev workflow",
     label: "Spec-driven AI development plugin",
-    role: "Designer and sole author",
+    kind: "Developer tooling · Claude Code plugin",
+    year: "2026",
+    previewCaption: "Request → gates → build → retro",
+    role: "Designed and built it",
     period: "Nov 2026 to present",
-    privacy: "private",
     summary:
       "A plugin that takes a code change from request to verified pull request, with humans making the decisions and AI agents doing the typing, testing and checking.",
     steps: [
@@ -133,66 +154,68 @@ export const caseStudies: CaseStudyData[] = [
   },
   {
     slug: "ai-data-platform",
-    title: "AI data platform, full stack",
-    label: "Multi-tenant AI data platform",
-    role: "Founding web app author, backend contributor",
+    title: "RAG platform",
+    label: "RAG platform",
+    kind: "Full stack · React + Python API",
+    year: "2026",
+    previewCaption: "Web app → Python API → workers",
+    role: "Frontend engineer, backend contributor",
     period: "Apr 2026 to present",
-    privacy: "private",
     summary:
-      "A multi-tenant platform where organisations connect their data and chat with it through AI agents. I founded the web app and own security and account features on the Python backend.",
+      "A RAG platform where teams connect documents, databases and drives and query them in chat, with every organisation kept separate. I work on the web app, mostly frontend, and on the Python API's auth, accounts and security, in a team with a tech lead.",
     steps: [
       {
         title: "Problem",
         lines: [
-          "Teams needed answers across documents, spreadsheets, databases and cloud drives.",
+          "Teams needed one place to bring documents, databases and cloud drives together and query them.",
           "Every organisation and project had to stay strictly separate.",
         ],
       },
       {
         title: "Breakdown",
         lines: [
-          "Split into ingest, index, orchestrate and chat.",
-          "A web app in front; an API and background workers behind.",
+          "A React web app in front; a Python API and background workers behind.",
+          "My side: the web app, and the API's auth, account and security layer.",
         ],
       },
       {
         title: "Design",
         lines: [
-          "Streaming chat shows the agent's reasoning and asks approval before risky actions.",
-          "An orchestrator routes each question to sub-agents for documents, tables and databases.",
-          "Connectors sync from cloud drives and stop when a tenant is deactivated.",
+          "A chat UI that streams answers and asks for approval before risky actions.",
+          "Connector screens with stop, resume and clear failure states.",
+          "Route-level code splitting and a bundle budget to keep the app fast.",
         ],
       },
       {
         title: "Shipped",
         lines: [
-          "Web app from first scaffold: auth, orgs, projects, ingestion, chat, a canvas editor, custom agents.",
-          "Hardened auth and APIs after a third-party security review: uniform responses to stop account probing, safe error handling, bounded queries.",
-          "Request-to-join flow for organisations.",
+          "Started the web app, then built it out with the team: auth, orgs, projects, ingestion, chat, a document editor.",
+          "Hardened auth and APIs after a third-party security review.",
+          "A request-to-join flow for organisations, across API and UI.",
         ],
       },
     ],
-    stack: ["React", "TypeScript", "Python", "FastAPI", "PostgreSQL", "OpenSearch", "Redis", "Docker"],
+    stack: ["React", "TypeScript", "TanStack Query", "Python", "FastAPI", "PostgreSQL", "Redis", "Docker"],
     diagram: {
       nodes: [
         { id: "sources", label: "Data sources", x: 12, y: 22 },
         { id: "webapp", label: "Web app", x: 12, y: 78, emphasis: "primary" },
-        { id: "api", label: "API", x: 38, y: 50 },
+        { id: "api", label: "Python API", x: 38, y: 50, emphasis: "highlight" },
         { id: "workers", label: "Workers", x: 62, y: 22 },
-        { id: "orchestrator", label: "AI orchestrator", x: 62, y: 78, emphasis: "highlight" },
-        { id: "subagents", label: "Sub-agents", x: 87, y: 78 },
-        { id: "index", label: "Search index", x: 87, y: 22 },
         { id: "postgres", label: "Postgres", x: 62, y: 50 },
+        { id: "ai", label: "AI services", x: 62, y: 78 },
+        { id: "index", label: "Search index", x: 87, y: 22 },
+        { id: "auth", label: "Auth & accounts", x: 87, y: 78 },
       ],
       edges: [
-        ["sources", "api"],
+        ["sources", "workers"],
         ["webapp", "api"],
         ["api", "workers"],
-        ["api", "orchestrator"],
-        ["orchestrator", "subagents"],
-        ["workers", "index"],
-        ["subagents", "index"],
         ["api", "postgres"],
+        ["api", "ai"],
+        ["workers", "index"],
+        ["ai", "index"],
+        ["api", "auth"],
       ],
     },
   },
@@ -200,9 +223,11 @@ export const caseStudies: CaseStudyData[] = [
     slug: "computer-vision-platform",
     title: "Computer-vision platform",
     label: "Computer-vision platform",
-    role: "Product site author, console architecture",
+    kind: "Product site · Console architecture",
+    year: "2026",
+    previewCaption: "Site, console app, server, platform APIs",
+    role: "Product site, console architecture with the tech lead",
     period: "Oct 2026 to present",
-    privacy: "private",
     summary:
       "A public product site and an operations console for a computer-vision platform that takes datasets from training to edge devices. The site is shipped; the console is in progress.",
     steps: [
@@ -230,8 +255,8 @@ export const caseStudies: CaseStudyData[] = [
       {
         title: "Shipped",
         lines: [
-          "Product site, scaffolded and built solo with unit and end-to-end tests.",
-          "Console architecture and plan drafted; screens land one per sprint once each API contract exists.",
+          "Product site scaffolded and built, with unit and end-to-end tests.",
+          "Console architecture drafted with the tech lead; screens land one per sprint once each API contract exists.",
         ],
       },
     ],
@@ -257,71 +282,6 @@ export const caseStudies: CaseStudyData[] = [
       ],
     },
   },
-  {
-    slug: "company-website",
-    title: "ahoylabs.io",
-    label: "Company website",
-    role: "Sole author",
-    period: "Mar 2026 to present",
-    privacy: "live",
-    liveUrl: "https://ahoylabs.io",
-    summary:
-      "The marketing and developer-docs site for Ahoy Labs, built and iterated end to end, including a full rebrand.",
-    steps: [
-      {
-        title: "Problem",
-        lines: [
-          "The company needed a fast, credible public site with developer docs.",
-          "It also had to survive a full rebrand.",
-        ],
-      },
-      {
-        title: "Breakdown",
-        lines: [
-          "Content (home, about, research, docs), a design system, and delivery.",
-          "Each shipped as its own slice.",
-        ],
-      },
-      {
-        title: "Design",
-        lines: [
-          "Tokens and type roles in one system, so a rebrand is a token change.",
-          "MDX docs with syntax highlighting; a 3D hero that honours reduced motion.",
-          "Per-page SEO: structured data, social cards, llms.txt.",
-        ],
-      },
-      {
-        title: "Shipped",
-        lines: [
-          "Live at ahoylabs.io, with light and dark themes.",
-          "Preview and production deploys through a pipeline.",
-        ],
-      },
-    ],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "MDX", "three.js", "Motion", "Vercel"],
-    diagram: {
-      nodes: [
-        { id: "visitor", label: "Visitor", x: 7, y: 50 },
-        { id: "pages", label: "App Router", x: 25, y: 50, emphasis: "primary" },
-        { id: "tokens", label: "Design tokens", x: 44, y: 22 },
-        { id: "mdx", label: "MDX docs", x: 44, y: 78 },
-        { id: "hero", label: "3D hero", x: 62, y: 22, emphasis: "highlight" },
-        { id: "seo", label: "SEO layer", x: 62, y: 78 },
-        { id: "pipeline", label: "Pipeline", x: 79, y: 50 },
-        { id: "prod", label: "Vercel", x: 94, y: 50 },
-      ],
-      edges: [
-        ["visitor", "pages"],
-        ["pages", "tokens"],
-        ["pages", "mdx"],
-        ["tokens", "hero"],
-        ["mdx", "seo"],
-        ["hero", "pipeline"],
-        ["seo", "pipeline"],
-        ["pipeline", "prod"],
-      ],
-    },
-  },
 ];
 
 export const experience: ExperienceEntryData[] = [
@@ -333,18 +293,18 @@ export const experience: ExperienceEntryData[] = [
         title: "Software Engineer",
         period: "Nov 2026 - Present",
         bullets: [
-          "Lead the web app of a multi-tenant AI data platform and ship Python backend features on the same product.",
-          "Designed and built the spec-driven AI development workflow my team ships with.",
-          "Architecting the operations console for a computer-vision platform.",
+          "Work on the frontend of a RAG platform and ship features on its Python backend, in a team with a tech lead.",
+          "Designed and built the spec-driven AI dev workflow my team uses.",
+          "Planning the operations console for a computer-vision platform with the tech lead.",
         ],
       },
       {
         title: "Software Engineering Intern",
         period: "Mar 2026 - Oct 2026",
         bullets: [
-          "Built the company website as the sole author, through a full rebrand.",
-          "Founded the AI data platform web app: streaming chat, custom agents, data connectors, performance work.",
-          "Built a computer-vision product site solo and hardened the data platform's APIs after a security review.",
+          "Built and maintained the company website, through a full rebrand.",
+          "Started the RAG platform's web app and built it out with the team: chat UI, data connector screens, auth flows, performance work.",
+          "Built a computer-vision product site and hardened the RAG platform's APIs after a security review.",
         ],
       },
     ],
@@ -387,68 +347,39 @@ export const skillTiers: SkillTier[] = [
     skills: [
       "Spec-driven development",
       "System design",
-      "AI agent workflows (Claude Code)",
+      "AI-assisted development (Claude Code)",
       "Testing (Vitest, Playwright)",
       "Performance budgets",
     ],
   },
 ];
 
-export const personalProjects: PersonalProject[] = [
+export const sideProjects: SideProject[] = [
   {
     title: "Debatrium",
-    subtitle: "Online Debating Platform",
-    status: "ongoing",
-    description:
-      "Backend-centric MERN platform supporting secure PDF ingestion and LLM-driven debate analysis pipelines, counter-argument generation, scoring, and structured outputs.",
-    highlights: [
-      "Production-grade authentication with JWT, HttpOnly cookies, refresh-token rotation, RBAC",
-      "Secure file upload and storage with Cloudinary",
-      "Token-aware document chunking, async job orchestration with BullMQ",
-      "Containerized backend with Docker, NGINX reverse proxying, and CI/CD pipelines",
-      "Schema validation with Zod",
-    ],
-    stack: ["React", "BullMQ", "Redis", "Node.js", "Express", "MongoDB", "Docker", "NGINX", "Zod", "Cloudinary"],
-    githubUrl: "https://github.com/Pranav2000-debug/Debatrium",
-    image: "/images/projects/debatrium.png",
+    kind: "LLM debate analysis · Node, BullMQ",
+    year: "2025",
+    href: "https://github.com/Pranav2000-debug/Debatrium",
+    github: "https://github.com/Pranav2000-debug/Debatrium",
   },
   {
     title: "Pair Code",
-    subtitle: "Collaborative Coding Interview Platform",
-    status: "completed",
-    description:
-      "Real-time coding interview platform featuring a VSCode-powered code editor, 1-on-1 video rooms and live chat using Stream.io.",
-    highlights: [
-      "Secure authentication with Clerk, room locking (2 participants only)",
-      "Isolated code execution with automated test-case–based feedback",
-      "Dashboard with live stats and solo practice mode using TanStack Query",
-    ],
-    stack: ["React", "Node.js", "Express", "Stream.io", "MongoDB", "Clerk", "TanStack Query"],
-    liveUrl: "https://apex-talent.netlify.app/",
-    githubUrl: "https://github.com/Pranav2000-debug/apex-talent",
-    image: "/images/projects/paircode.png",
+    kind: "Live coding interviews · React, Stream",
+    year: "2025",
+    href: "https://apex-talent.netlify.app/",
+    github: "https://github.com/Pranav2000-debug/apex-talent",
   },
   {
     title: "Pixel Forge",
-    subtitle: "Video Management & Media Processing Platform",
-    status: "completed",
-    description:
-      "A Next.js 16 SaaS-style web application for video management and media processing. Upload videos to Cloudinary, compress and optimize them, and share across social platforms.",
-    highlights: [
-      "Video upload & management with Cloudinary cloud storage",
-      "Video compression tracking with original vs compressed file sizes",
-      "Social sharing module for media content across platforms",
-      "Secured with Clerk authentication for user profiles and sessions",
-    ],
-    stack: ["Next.js", "TypeScript", "Cloudinary", "Clerk", "Tailwind CSS"],
-    liveUrl: "https://pixel-forge-knto.vercel.app/home",
-    githubUrl: "https://github.com/Pranav2000-debug/pixel-forge",
-    image: "/images/projects/pixelforge.png",
+    kind: "Video processing · Next.js",
+    year: "2025",
+    href: "https://pixel-forge-knto.vercel.app/home",
+    github: "https://github.com/Pranav2000-debug/pixel-forge",
   },
 ];
 
 export const contact: ContactData = {
-  heading: "Let's talk",
+  heading: "Get in touch",
   blurb: "Questions about the work, a project, or just saying hi. I read everything.",
   emailLabel: "Prefer email?",
   email: siteData.email,
@@ -461,13 +392,12 @@ export const caseStudyPrivateLabel = "Company work · private";
 export const sections: Record<SectionKey, SectionCopy> = {
   work: {
     index: "01",
-    eyebrow: "Company work",
-    title: "Case studies",
+    eyebrow: "Work",
+    title: "Selected work",
     description:
-      "Private company projects, described at architecture level. Scroll each one to watch the system get built.",
+      "Private company projects, shown at architecture level. Hover for the system, click for the story.",
   },
   experience: { index: "02", eyebrow: "Experience", title: "Where I've worked" },
   skills: { index: "03", eyebrow: "Skills", title: "What I work with" },
-  projects: { index: "04", eyebrow: "Personal projects", title: "Built on my own time" },
-  contact: { index: "05", eyebrow: "Contact", title: contact.heading, description: contact.blurb },
+  contact: { index: "04", eyebrow: "Contact", title: contact.heading, description: contact.blurb },
 };

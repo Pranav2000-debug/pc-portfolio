@@ -38,8 +38,36 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
+/* Type scale: one role per level */
+@theme {
+  --text-display: clamp(64px, 15.5vw, 260px);
+  --text-display--line-height: 0.86;
+  --text-display--letter-spacing: -0.045em;
+  --text-h1: clamp(48px, 9vw, 150px);
+  --text-h1--line-height: 0.92;
+  --text-h1--letter-spacing: -0.04em;
+  --text-h2: clamp(40px, 6vw, 96px);
+  --text-h2--line-height: 0.95;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h3: clamp(26px, 3.4vw, 52px);
+  --text-h3--line-height: 1.05;
+  --text-h3--letter-spacing: -0.02em;
+  --text-title: clamp(22px, 2.1vw, 32px);
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.015em;
+  --text-lead: clamp(17px, 1.35vw, 20px);
+  --text-lead--line-height: 1.55;
+  --text-small: 14px;
+  --text-small--line-height: 1.5;
+  --text-label: 12px;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.14em;
+  --ease-signal: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Carbon & Signal: dark only */
 :root {
+  --gutter: clamp(20px, 4vw, 56px);
   --radius: 0.75rem;
   --background: #08090b;
   --background-alt: #101115;
@@ -72,6 +100,13 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
+  }
+  @media (pointer: fine) {
+    html[data-cursor-active] body,
+    html[data-cursor-active] a,
+    html[data-cursor-active] button {
+      cursor: none;
+    }
   }
   ::selection {
     background: var(--highlight);

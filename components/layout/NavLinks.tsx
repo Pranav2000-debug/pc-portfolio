@@ -1,12 +1,13 @@
+import Link from "next/link";
 import ExternalLink from "@/components/shared/ExternalLink";
-import { Button } from "@/components/ui/button";
 import { navLinks, siteData } from "@/lib/data";
+import { cn } from "@/lib/utils";
 
 const linkClass =
-  "inline-flex h-11 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-ring";
+  "inline-flex h-11 items-center rounded-md text-small text-foreground transition-opacity hover:opacity-70 focus-ring";
 
 type NavLinksProps = {
-  /** Applied to the Resume button, which differs in spacing between the desktop bar and the mobile panel. */
+  /** Applied to every link, for the desktop bar versus the mobile panel. */
   className?: string;
   onNavigate?: () => void;
 };
@@ -15,15 +16,13 @@ export default function NavLinks({ className, onNavigate }: NavLinksProps) {
   return (
     <>
       {navLinks.map((link) => (
-        <a key={link.href} href={link.href} className={linkClass} onClick={onNavigate}>
+        <Link key={link.href} href={link.href} data-cursor="link" className={cn(linkClass, className)} onClick={onNavigate}>
           {link.label}
-        </a>
+        </Link>
       ))}
-      <Button asChild variant="outline" size="lg" className={className}>
-        <ExternalLink href={siteData.resume} onClick={onNavigate}>
-          Resume
-        </ExternalLink>
-      </Button>
+      <ExternalLink href={siteData.resume} data-cursor="link" className={cn(linkClass, className)} onClick={onNavigate}>
+        Resume <span aria-hidden>↗</span>
+      </ExternalLink>
     </>
   );
 }

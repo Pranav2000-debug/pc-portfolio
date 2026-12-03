@@ -31,9 +31,9 @@ export default function HeroFluid() {
         rainbow={false}
         colors={[colors["--highlight"], colors["--primary"], colors["--muted-foreground"]]}
         colorSpeed={0.4}
-        intensity={0.8}
+        intensity={0.5}
         shading={0.6}
-        glow={0.25}
+        glow={0.1}
         quality="medium"
       />
     </div>

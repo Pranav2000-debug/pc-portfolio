@@ -1,53 +1,53 @@
-import { ArrowUp, Mail } from "lucide-react";
-import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
+import { ArrowUp } from "lucide-react";
 import Container from "@/components/shared/Container";
 import ExternalLink from "@/components/shared/ExternalLink";
 import { siteData } from "@/lib/data";
 
-const iconLink =
-  "inline-flex size-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground focus-ring [&_svg]:size-5";
+const linkClass =
+  "inline-flex min-h-11 items-center rounded-md font-mono text-label uppercase text-muted-foreground transition-colors hover:text-foreground focus-ring";
 
-const socials = [
-  { label: "GitHub", href: siteData.github, icon: IconBrandGithub },
-  { label: "LinkedIn", href: siteData.linkedin, icon: IconBrandLinkedin },
+const external = [
+  { label: "GitHub", href: siteData.github },
+  { label: "LinkedIn", href: siteData.linkedin },
+  { label: "Resume", href: siteData.resume },
 ];
 
 export default function Footer() {
   return (
-    <footer data-bg="base" className="border-t border-border bg-background py-8">
-      <Container className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="font-heading font-bold text-foreground">{siteData.name}</p>
-          <p className="mt-1 font-mono text-sm text-muted-foreground">
-            {siteData.role} · {siteData.company}
-          </p>
-        </div>
+    <footer data-bg="base" className="border-t border-border bg-background pb-[4vh] pt-[14vh]">
+      <Container>
+        <a
+          href={`mailto:${siteData.email}`}
+          data-cursor="link"
+          className="block rounded-md font-heading text-[clamp(56px,13vw,220px)] font-bold leading-[0.9] tracking-[-0.045em] text-foreground focus-ring"
+        >
+          Let&apos;s <span className="text-highlight">talk</span>.
+        </a>
 
-        <ul className="flex items-center gap-1">
-          {socials.map(({ label, href, icon: Icon }) => (
-            <li key={label}>
-              <ExternalLink href={href} className={iconLink}>
-                <Icon aria-hidden />
-                <span className="sr-only">{label}</span>
-              </ExternalLink>
+        <div className="mt-[8vh] flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+          <ul className="flex flex-wrap items-center gap-x-6">
+            <li>
+              <a href={`mailto:${siteData.email}`} data-cursor="link" className={linkClass}>
+                {siteData.email}
+              </a>
             </li>
-          ))}
-          <li>
-            <a href={`mailto:${siteData.email}`} aria-label="Email" className={iconLink}>
-              <Mail aria-hidden />
+            {external.map(({ label, href }) => (
+              <li key={label}>
+                <ExternalLink href={href} data-cursor="link" className={linkClass}>
+                  {label}
+                </ExternalLink>
+              </li>
+            ))}
+          </ul>
+          <div className="flex items-center gap-6 font-mono text-label uppercase text-muted-foreground">
+            <p>
+              © {new Date().getFullYear()} {siteData.name}
+            </p>
+            <a href="#top" data-cursor="link" className={`${linkClass} gap-1.5 hover:text-highlight`}>
+              Back to top
+              <ArrowUp aria-hidden className="size-4" />
             </a>
-          </li>
-        </ul>
-
-        <div className="flex items-center gap-4 text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} {siteData.name}</p>
-          <a
-            href="#top"
-            className="inline-flex h-11 items-center gap-1.5 rounded-md text-foreground transition-colors hover:text-highlight focus-ring"
-          >
-            Back to top
-            <ArrowUp aria-hidden className="size-4" />
-          </a>
+          </div>
         </div>
       </Container>
     </footer>

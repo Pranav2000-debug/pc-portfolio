@@ -15,10 +15,10 @@ export default function ContactCta({ emailLabel, email, linkedin, github }: Cont
       <DitherSurface interactive={false} />
       <div className="relative flex h-full flex-col justify-between gap-10 bg-card/70 p-6 sm:p-8">
         <div>
-          <p className="font-mono text-sm uppercase tracking-widest text-muted-foreground">{emailLabel}</p>
+          <p className="font-mono text-label uppercase text-muted-foreground">{emailLabel}</p>
           <a
             href={`mailto:${email}`}
-            className={`${linkClass} mt-3 gap-3 break-all font-heading text-xl font-semibold sm:text-2xl lg:text-3xl`}>
+            className={`${linkClass} mt-3 gap-3 break-all font-heading text-title font-semibold`}>
             <Mail aria-hidden className="size-6 shrink-0 text-highlight" />
             {email}
           </a>
