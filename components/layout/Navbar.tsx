@@ -1,100 +1,96 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Link from "next/link";
-import { motion } from "motion/react";
-import { Menu, X, Download } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import * as m from "motion/react-m";
+import { AnimatePresence, useMotionValueEvent, useScroll } from "motion/react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { siteData } from "@/lib/data";
+import { cn } from "@/lib/utils";
+import NavLinks from "./NavLinks";
 
-const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#certifications", label: "Certifications" },
-  { href: "#contact", label: "Contact" },
-];
+const PANEL_ID = "mobile-nav";
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [hidden, setHidden] = useState(false);
+  const [glass, setGlass] = useState(false);
+  const { scrollY } = useScroll();
+
+  // Hide on scroll down once past the hero, reveal on any scroll up; glass once the page has moved.
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const heroEnd = document.getElementById("top")?.offsetHeight ?? window.innerHeight;
+    const previous = scrollY.getPrevious() ?? 0;
+    setGlass(y > 24);
+    setHidden(y > previous && y > heroEnd - 72);
+  });
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      buttonRef.current?.focus();
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-background/80 backdrop-blur-lg border-b border-border shadow-lg" : "bg-transparent"
-      }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2">
-            <motion.span className="text-2xl font-bold text-gradient" whileHover={{ scale: 1.05 }}>
-              PC
-            </motion.span>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-muted-foreground hover:text-primary transition-colors duration-200 text-sm font-medium">
-                {link.label}
-              </Link>
-            ))}
-            <Button asChild size="sm" className="bg-primary hover:bg-teal-dark text-primary-foreground">
-              <a href="/resume/Pranav-Resume_20260118_054457_0000.pdf" download>
-                <Download className="w-4 h-4 mr-2" />
-                Resume
-              </a>
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="md:hidden p-2 text-foreground">
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden py-4 border-t border-border">
-            <div className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-muted-foreground hover:text-primary transition-colors duration-200 text-sm font-medium">
-                  {link.label}
-                </Link>
-              ))}
-              <Button asChild size="sm" className="w-fit bg-primary hover:bg-teal-dark text-primary-foreground">
-                <a href="/resume/Pranav-Resume_20260118_054457_0000.pdf" download>
-                  <Download className="w-4 h-4 mr-2" />
-                  Resume
-                </a>
-              </Button>
-            </div>
-          </motion.div>
+    <>
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 flex h-[72px] items-center justify-between border-b px-(--gutter) text-foreground transition-[translate,background-color,border-color,backdrop-filter] duration-500 ease-signal",
+          glass || open
+            ? "border-foreground/10 bg-background/70 backdrop-blur-2xl backdrop-saturate-150"
+            : "border-transparent bg-transparent",
+          hidden && !open && "-translate-y-full focus-within:translate-y-0",
         )}
-      </div>
-    </motion.nav>
+      >
+        <a
+          href="#top"
+          data-cursor="link"
+          aria-label={`${siteData.name}, back to top`}
+          className="inline-flex h-11 items-center rounded-md font-heading text-lg font-bold focus-ring"
+        >
+          {siteData.initials}
+          <span aria-hidden className="mt-2 ml-0.5 size-1.5 rounded-full bg-highlight" />
+        </a>
+
+        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+          <NavLinks />
+        </nav>
+
+        <Button
+          ref={buttonRef}
+          variant="ghost"
+          size="icon-lg"
+          className="size-11 md:hidden"
+          aria-expanded={open}
+          aria-controls={PANEL_ID}
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? <X className="size-6" /> : <Menu className="size-6" />}
+        </Button>
+      </header>
+
+      <AnimatePresence>
+        {open && (
+          <m.nav
+            id={PANEL_ID}
+            aria-label="Mobile"
+            className="fixed inset-x-0 top-0 z-40 flex flex-col border-b border-border bg-background px-(--gutter) pt-[72px] pb-6 md:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+          >
+            <NavLinks className="text-title" onNavigate={() => setOpen(false)} />
+          </m.nav>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

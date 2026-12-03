@@ -1,13 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-import { contactData } from "@/lib/data";
+import { CONTACT_LIMITS, EMAIL_RE } from "@/lib/contact";
+import { siteData } from "@/lib/data";
 
 // Rate limiting lives in the Vercel WAF (one rule on /api/contact), not in code:
 // in-memory counters don't hold across serverless instances.
-
-const MAX = { name: 100, email: 200, subject: 200, message: 5000 } as const;
-// No characters that could split one address into several (<>,;") or break a header line.
-const EMAIL_RE = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
 
 const transporter = nodemailer.createTransport({
   service: "gmail",
@@ -17,16 +14,16 @@ const transporter = nodemailer.createTransport({
 const escapeHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
-type Fields = Record<keyof typeof MAX, string>;
+type Fields = Record<keyof typeof CONTACT_LIMITS, string>;
 
 function parse(body: unknown): Fields | string {
   if (typeof body !== "object" || body === null) return "Invalid request body";
   const b = body as Record<string, unknown>;
   const out = {} as Fields;
-  for (const key of Object.keys(MAX) as (keyof typeof MAX)[]) {
+  for (const key of Object.keys(CONTACT_LIMITS) as (keyof typeof CONTACT_LIMITS)[]) {
     const v = b[key];
     if (typeof v !== "string" || !v.trim()) return "All fields are required";
-    if (v.length > MAX[key]) return `${key} is too long (max ${MAX[key]} characters)`;
+    if (v.length > CONTACT_LIMITS[key]) return `${key} is too long (max ${CONTACT_LIMITS[key]} characters)`;
     if (key !== "message" && /[\r\n]/.test(v)) return `${key} must be a single line`;
     out[key] = v.trim();
   }
@@ -43,7 +40,7 @@ export async function POST(request: NextRequest) {
   }
 
   // Honeypot: the form hides this field, so only bots fill it. Pretend success so they move on.
-  if (typeof body === "object" && body !== null && (body as Record<string, unknown>).website) {
+  if (typeof body === "object" && body !== null && (body as Record<string, unknown>).contact_hp) {
     return NextResponse.json({ message: "Email sent successfully" }, { status: 200 });
   }
 
@@ -65,7 +62,7 @@ export async function POST(request: NextRequest) {
   try {
     await transporter.sendMail({
       from: process.env.EMAIL_USER,
-      to: contactData.email,
+      to: siteData.email,
       replyTo: fields.email,
       subject: `Portfolio Contact: ${fields.subject}`,
       text: `Name: ${fields.name}\nEmail: ${fields.email}\nSubject: ${fields.subject}\n\n${fields.message}`,

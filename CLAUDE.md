@@ -16,11 +16,15 @@ writes its upgrade-reminder block there, so `AGENTS.md` is gitignored.
 
 ## Layout
 
-- `lib/data.ts`: all site content (skills, experience, projects, certifications, contact, about).
-- `components/sections/`: one component per page section.
+- `lib/data.ts` (+ `lib/types.ts`): all site content. Sections render it and hold no copy of their own.
+- `components/sections/<name>/`: one folder per page section. Shared pieces in `components/shared/`, shadcn
+  primitives in `components/ui/`, WebGL effects in `components/effects/` (vendor files from React Bits).
+- Theme tokens (shadcn names plus `highlight`, `background-alt`, `background-alt-2`) live in `app/globals.css`.
+- Motion: `LazyMotion strict` at the root, so components use `m.*` from `motion/react-m`, never `motion.*`.
+  React Compiler is on: no `useCallback`, `useMemo` or `memo`.
 - `app/api/contact/route.ts`: contact form email via nodemailer (Gmail). Needs `EMAIL_USER` and `EMAIL_PASS`.
   Rate limiting is a Vercel WAF rule on `/api/contact`, not code.
 
 ## Checks
 
-`npx tsc --noEmit`, `npm run lint`, `npm run build`.
+`npx tsc --noEmit`, `npm run lint`, `npm run build`, then `npm run check-bundle-size` (critical-path JS budget).

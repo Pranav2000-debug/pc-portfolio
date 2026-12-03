@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local-only planning docs and HTML drafts.
+    "docs/**",
   ]),
 ]);
 

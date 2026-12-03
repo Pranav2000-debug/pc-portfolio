@@ -1,30 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import Providers from "@/components/providers/Providers";
+import GridFrame from "@/components/shared/GridFrame";
+import Cursor from "@/components/shared/Cursor";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"] });
+const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"] });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = "Pranav Chandra | Full-stack & platform engineer";
+const description =
+  "Full-stack and platform engineer. I build the layer where products meet their services: frontend architecture, typed API contracts, and Node and Python services, from system design to production.";
 
 export const metadata: Metadata = {
-  title: "Pranav Chandra | Full-Stack Developer",
-  description:
-    "Full-stack developer specializing in Node.js, React, Next.js, and modern web technologies. Building scalable, performant applications.",
-  keywords: ["Full-Stack Developer", "Node.js", "React", "Next.js", "TypeScript", "MongoDB", "PostgreSQL"],
+  title,
+  description,
+  keywords: ["Software Engineer", "AI products", "TypeScript", "React", "Next.js", "Node.js", "Python"],
   authors: [{ name: "Pranav Chandra" }],
-  openGraph: {
-    title: "Pranav Chandra | Full-Stack Developer",
-    description: "Full-stack developer specializing in Node.js, React, Next.js, and modern web technologies.",
-    type: "website",
-  },
+  openGraph: { title, description, type: "website" },
 };
 
 export default function RootLayout({
@@ -34,10 +30,22 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}>
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+      <body
+        className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased bg-background text-foreground`}
+      >
+        <Providers>
+          <a
+            href="#main"
+            className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-3 focus-visible:left-3 focus-visible:z-[60] focus-visible:rounded-md focus-visible:bg-background focus-visible:px-4 focus-visible:py-2 focus-visible:text-foreground focus-ring"
+          >
+            Skip to content
+          </a>
+          <GridFrame />
+          <Cursor />
+          <Navbar />
+          <main id="main">{children}</main>
+          <Footer />
+        </Providers>
       </body>
     </html>
   );
