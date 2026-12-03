@@ -40,7 +40,7 @@
 
 /* Type scale: one role per level */
 @theme {
-  --text-display: clamp(64px, 15.5vw, 260px);
+  --text-display: clamp(56px, min(15.5vw, 24dvh), 260px);
   --text-display--line-height: 0.86;
   --text-display--letter-spacing: -0.045em;
   --text-h1: clamp(48px, 9vw, 150px);

@@ -13,7 +13,7 @@ const outlineClass = "bg-transparent hover:bg-foreground hover:text-background";
 
 export default function Hero() {
   return (
-    <section id="top" className="relative isolate flex min-h-dvh flex-col justify-end overflow-hidden bg-background">
+    <section id="top" className="relative isolate flex min-h-dvh flex-col justify-end overflow-hidden bg-background pt-[calc(72px+6vh)]">
       <HeroFluid />
 
       <div className="relative z-1 px-(--gutter)">
