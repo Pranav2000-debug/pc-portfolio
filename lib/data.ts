@@ -37,9 +37,9 @@ export const hero: HeroData = {
   now: "Currently at Ahoy Labs",
   pitch: [
     { text: "I build " },
-    { text: "web apps and the APIs behind them", em: true },
+    { text: "product systems across the stack", em: true },
     {
-      text: ", and the tooling that keeps a team shipping. TypeScript and Node by default, Python when the job needs it.",
+      text: ": typed frontends, Node and Python services, and the queues, caches and events between them. At home in system design, from Redis pub/sub to outbox patterns and push vs pull delivery.",
     },
   ],
   stack: [
@@ -51,10 +51,12 @@ export const hero: HeroData = {
     "FastAPI",
     "PostgreSQL",
     "Redis",
+    "Pub/Sub",
+    "Event-driven",
     "Docker",
+    "CI/CD",
+    "System design",
     "WebGL",
-    "Vitest",
-    "Playwright",
   ],
   ctas: [
     { label: "See the work", href: "#work", variant: "default" },
@@ -158,11 +160,11 @@ export const caseStudies: CaseStudyData[] = [
     label: "RAG platform",
     kind: "Full stack · React + Python API",
     year: "2026",
-    previewCaption: "Web app → Python API → workers",
-    role: "Frontend engineer, backend contributor",
+    previewCaption: "Web app → API → workers → index",
+    role: "Platform engineer, frontend and backend",
     period: "Apr 2026 to present",
     summary:
-      "A RAG platform where teams connect documents, databases and drives and query them in chat, with every organisation kept separate. I work on the web app, mostly frontend, and on the Python API's auth, accounts and security, in a team with a tech lead.",
+      "A multi-tenant RAG platform where teams connect documents, databases and cloud drives and query them in chat. I work across it: the React app, the FastAPI services behind it, and the background workers that keep tenant data moving.",
     steps: [
       {
         title: "Problem",
@@ -174,24 +176,24 @@ export const caseStudies: CaseStudyData[] = [
       {
         title: "Breakdown",
         lines: [
-          "A React web app in front; a Python API and background workers behind.",
-          "My side: the web app, and the API's auth, account and security layer.",
+          "A React app in front; FastAPI services, Postgres and Redis in the middle; queue-driven workers behind.",
+          "Clear contracts between them: typed API clients, session rules and tenant state every layer can check.",
         ],
       },
       {
         title: "Design",
         lines: [
-          "A chat UI that streams answers and asks for approval before risky actions.",
-          "Connector screens with stop, resume and clear failure states.",
-          "Route-level code splitting and a bundle budget to keep the app fast.",
+          "Streaming chat over SSE, with human approval before risky actions.",
+          "Background sync workers gated on tenant state: deactivate an org and every stage stops, reactivate it and work resumes.",
+          "A release-notes pipeline that batches entries per deploy and only sends after review.",
         ],
       },
       {
         title: "Shipped",
         lines: [
-          "Started the web app, then built it out with the team: auth, orgs, projects, ingestion, chat, a document editor.",
-          "Hardened auth and APIs after a third-party security review.",
-          "A request-to-join flow for organisations, across API and UI.",
+          "The web app's core: auth, orgs and projects, ingestion, chat, a document editor, route splitting and a bundle budget.",
+          "API features: request-to-join for organisations, rolling sessions with idle timeouts, rate limits.",
+          "Platform hardening after a third-party security review: uniform auth responses, bounded queries, safe errors.",
         ],
       },
     ],
@@ -226,7 +228,7 @@ export const caseStudies: CaseStudyData[] = [
     kind: "Product site · Console architecture",
     year: "2026",
     previewCaption: "Site, console app, server, platform APIs",
-    role: "Product site, console architecture with the tech lead",
+    role: "Product site and console architecture",
     period: "Oct 2026 to present",
     summary:
       "A public product site and an operations console for a computer-vision platform that takes datasets from training to edge devices. The site is shipped; the console is in progress.",
@@ -249,14 +251,14 @@ export const caseStudies: CaseStudyData[] = [
         title: "Design",
         lines: [
           "Site: interactive detection demos, light and dark themes with a contrast check, CSS in place of a heavy WebGL hero.",
-          "Console: one server serves the app and proxies approved API routes behind a server-side sign-in.",
+          "Console: a Node backend-for-frontend that serves the app, keeps tokens server-side and proxies only approved routes.",
         ],
       },
       {
         title: "Shipped",
         lines: [
           "Product site scaffolded and built, with unit and end-to-end tests.",
-          "Console architecture drafted with the tech lead; screens land one per sprint once each API contract exists.",
+          "Console architecture designed: BFF sign-in, stateless services that store ids not copies, screens built as each API contract lands.",
         ],
       },
     ],
@@ -293,9 +295,9 @@ export const experience: ExperienceEntryData[] = [
         title: "Software Engineer",
         period: "Nov 2026 - Present",
         bullets: [
-          "Work on the frontend of a RAG platform and ship features on its Python backend, in a team with a tech lead.",
-          "Designed and built the spec-driven AI dev workflow my team uses.",
-          "Planning the operations console for a computer-vision platform with the tech lead.",
+          "Build across a multi-tenant RAG platform: React app, FastAPI services and queue-driven workers.",
+          "Designed and built the spec-driven AI dev workflow the team ships with.",
+          "Designing the operations console for a computer-vision platform: a Node BFF with server-side sessions.",
         ],
       },
       {
@@ -303,8 +305,9 @@ export const experience: ExperienceEntryData[] = [
         period: "Mar 2026 - Oct 2026",
         bullets: [
           "Built and maintained the company website, through a full rebrand.",
-          "Started the RAG platform's web app and built it out with the team: chat UI, data connector screens, auth flows, performance work.",
-          "Built a computer-vision product site and hardened the RAG platform's APIs after a security review.",
+          "Started the RAG platform's web app: streaming chat, data connectors, auth flows, performance budgets.",
+          "Shipped backend work on the platform: session idle timeouts, tenant-gated sync workers, security hardening.",
+          "Built the product site for a computer-vision platform, with unit and end-to-end tests.",
         ],
       },
     ],
@@ -338,15 +341,18 @@ export const skillTiers: SkillTier[] = [
     id: "work-in",
     title: "Work in",
     description: "Used on the job, picked up as needed.",
-    skills: ["Python", "FastAPI", "PostgreSQL", "Redis", "Docker", "Azure Pipelines", "WebGL / three.js"],
+    skills: ["Python", "FastAPI", "PostgreSQL", "Redis", "Pub/Sub", "Docker", "CI/CD pipelines", "WebGL"],
   },
   {
     id: "practice",
     title: "Practice",
     description: "How I work.",
     skills: [
-      "Spec-driven development",
       "System design",
+      "Event-driven patterns (outbox, pub/sub)",
+      "Push vs pull delivery",
+      "Caching and rate limiting",
+      "Spec-driven development",
       "AI-assisted development (Claude Code)",
       "Testing (Vitest, Playwright)",
       "Performance budgets",
