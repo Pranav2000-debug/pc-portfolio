@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CircleAlert, CircleCheck, LoaderCircle, Send } from "lucide-react";
+import SwapIcon from "@/components/shared/SwapIcon";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CONTACT_LIMITS, EMAIL_RE } from "@/lib/contact";
@@ -118,7 +119,7 @@ export default function ContactForm() {
           ))}
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <Button type="submit" size="lg" disabled={loading} className="w-full rounded-full px-8 sm:w-auto">
+            <Button type="submit" size="lg" disabled={loading} className="group/swap w-full rounded-full px-8 sm:w-auto">
               {loading ? (
                 <>
                   <LoaderCircle aria-hidden className="animate-spin motion-reduce:animate-none" />
@@ -126,7 +127,7 @@ export default function ContactForm() {
                 </>
               ) : (
                 <>
-                  <Send aria-hidden />
+                  <SwapIcon icon={Send} direction="up-right" tone="current" />
                   {status === "error" ? "Try again" : "Send message"}
                 </>
               )}

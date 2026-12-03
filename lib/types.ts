@@ -25,7 +25,6 @@ export type PitchSegment = { text: string; em?: boolean };
 export type HeroData = {
   nameLines: [string, string];
   role: string;
-  now: string;
   pitch: PitchSegment[];
   stack: string[];
   ctas: Cta[];

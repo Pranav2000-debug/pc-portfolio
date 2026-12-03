@@ -1,5 +1,7 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ExternalLink from "@/components/shared/ExternalLink";
 import Magnetic from "@/components/shared/Magnetic";
+import SwapIcon from "@/components/shared/SwapIcon";
 import WarpName from "@/components/effects/WarpName";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -8,8 +10,9 @@ import HeroFluid from "./HeroFluid";
 import HeroMarquee from "./HeroMarquee";
 import "./hero.css";
 
-const ctaClass = "h-12 rounded-full px-6 text-small";
-const outlineClass = "bg-transparent hover:bg-foreground hover:text-background";
+const ctaClass = "group/swap h-12 rounded-full px-6 text-small";
+// The outline variant sets dark: backgrounds, so the hover fill has to win in both modes.
+const outlineClass = "bg-transparent dark:bg-transparent hover:bg-foreground dark:hover:bg-foreground hover:text-background";
 
 export default function Hero() {
   return (
@@ -26,10 +29,6 @@ export default function Hero() {
         <div className="hero-meta mt-[5vh] mb-[7vh] grid grid-cols-1 items-start gap-y-6 md:grid-cols-12 md:gap-x-4">
           <div className="md:col-span-5">
             <p className="font-heading text-title font-semibold text-foreground">{hero.role}</p>
-            <p className="mt-4 flex items-center gap-2 font-mono text-label tracking-[0.14em] text-muted-foreground uppercase">
-              <span aria-hidden className="size-[7px] rounded-full bg-highlight shadow-[0_0_10px_var(--highlight)]" />
-              {hero.now}
-            </p>
           </div>
 
           <div className="md:col-span-6 md:col-start-6">
@@ -57,10 +56,12 @@ export default function Hero() {
                   {cta.external ? (
                     <ExternalLink href={cta.href} data-cursor="link">
                       {cta.label}
+                      <SwapIcon icon={ArrowUpRight} direction="up-right" tone="current" />
                     </ExternalLink>
                   ) : (
                     <a href={cta.href} data-cursor="link">
                       {cta.label}
+                      <SwapIcon icon={ArrowRight} direction="right" tone="current" />
                     </a>
                   )}
                 </Button>

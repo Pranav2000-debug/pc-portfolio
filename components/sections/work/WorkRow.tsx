@@ -1,10 +1,11 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import ExternalLink from "@/components/shared/ExternalLink";
 import { cn } from "@/lib/utils";
 
 type WorkRowProps = {
-  /** Mono marker in the first column: the study number or an arrow. Decorative. */
-  lead: string;
+  /** Mono marker in the first column: the study number or an icon. Decorative. */
+  lead: ReactNode;
   title: string;
   kind: string;
   year: string;
@@ -17,7 +18,7 @@ type WorkRowProps = {
 };
 
 const rowClass =
-  "group/row relative grid grid-cols-[1fr_auto] items-center gap-4 border-b border-border py-8 outline-offset-4 transition-opacity duration-300 " +
+  "group/row group/swap relative grid grid-cols-[1fr_auto] items-center gap-4 border-b border-border py-8 outline-offset-4 transition-opacity duration-300 " +
   "md:grid-cols-[2fr_6fr_3fr_1fr] md:py-9 focus-visible:outline-2 focus-visible:outline-highlight " +
   "group-hover/index:opacity-35 group-hover/index:hover:opacity-100 " +
   "after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-highlight " +
@@ -27,7 +28,7 @@ const rowClass =
 export default function WorkRow({ lead, title, kind, year, href, external, previewSlug, small }: WorkRowProps) {
   const content = (
     <>
-      <span aria-hidden className="col-span-full font-mono text-small text-muted-foreground md:col-span-1">
+      <span aria-hidden className="col-span-full flex items-center font-mono text-small text-muted-foreground md:col-span-1">
         {lead}
       </span>
       <h3

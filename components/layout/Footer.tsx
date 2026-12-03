@@ -1,10 +1,11 @@
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Container from "@/components/shared/Container";
 import ExternalLink from "@/components/shared/ExternalLink";
+import SwapIcon from "@/components/shared/SwapIcon";
 import { siteData } from "@/lib/data";
 
 const linkClass =
-  "inline-flex min-h-11 items-center rounded-md font-mono text-label uppercase text-muted-foreground transition-colors hover:text-foreground focus-ring";
+  "group/swap inline-flex min-h-11 items-center gap-1.5 rounded-md font-mono text-label uppercase text-muted-foreground transition-colors hover:text-foreground focus-ring";
 
 const external = [
   { label: "GitHub", href: siteData.github },
@@ -35,6 +36,7 @@ export default function Footer() {
               <li key={label}>
                 <ExternalLink href={href} data-cursor="link" className={linkClass}>
                   {label}
+                  <SwapIcon icon={ArrowUpRight} direction="up-right" />
                 </ExternalLink>
               </li>
             ))}
@@ -43,9 +45,9 @@ export default function Footer() {
             <p>
               © {new Date().getFullYear()} {siteData.name}
             </p>
-            <a href="#top" data-cursor="link" className={`${linkClass} gap-1.5 hover:text-highlight`}>
+            <a href="#top" data-cursor="link" className={`${linkClass} hover:text-highlight`}>
               Back to top
-              <ArrowUp aria-hidden className="size-4" />
+              <SwapIcon icon={ArrowUp} direction="up" />
             </a>
           </div>
         </div>

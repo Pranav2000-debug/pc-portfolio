@@ -2,7 +2,8 @@ import Link from "next/link";
 import ExternalLink from "@/components/shared/ExternalLink";
 import { navLinks, siteData } from "@/lib/data";
 import { cn } from "@/lib/utils";
-import SwapArrow from "@/components/shared/SwapArrow";
+import { ArrowUpRight } from "lucide-react";
+import SwapIcon from "@/components/shared/SwapIcon";
 
 const linkClass =
   "group/swap inline-flex h-11 items-center rounded-md text-small text-foreground transition-opacity hover:opacity-70 focus-ring";
@@ -23,7 +24,7 @@ export default function NavLinks({ className, onNavigate }: NavLinksProps) {
       ))}
       <ExternalLink href={siteData.resume} data-cursor="link" className={cn(linkClass, className)} onClick={onNavigate}>
         Resume
-        <SwapArrow className="ml-1.5" />
+        <SwapIcon icon={ArrowUpRight} direction="up-right" className="ml-1.5" />
       </ExternalLink>
     </>
   );

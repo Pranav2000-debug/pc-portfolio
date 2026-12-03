@@ -34,7 +34,6 @@ export const navLinks: NavLink[] = [
 export const hero: HeroData = {
   nameLines: ["Pranav", "Chandra"],
   role: "Full-stack & platform engineer.",
-  now: "Currently at Ahoy Labs",
   pitch: [
     { text: "I build " },
     { text: "the layer where products meet their services", em: true },

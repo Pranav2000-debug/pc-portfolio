@@ -1,3 +1,5 @@
+import { ArrowUpRight } from "lucide-react";
+import SwapIcon from "@/components/shared/SwapIcon";
 import { sideProjects } from "@/lib/data";
 import WorkRow from "./WorkRow";
 
@@ -11,7 +13,7 @@ export default function SideProjects() {
         {sideProjects.map((project) => (
           <WorkRow
             key={project.title}
-            lead="↗"
+            lead={<SwapIcon icon={ArrowUpRight} direction="up-right" />}
             title={project.title}
             kind={project.kind}
             year={project.year}
