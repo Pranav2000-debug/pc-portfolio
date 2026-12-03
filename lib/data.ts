@@ -59,7 +59,6 @@ export const hero: HeroData = {
   ],
   ctas: [
     { label: "See the work", href: "#work", variant: "default" },
-    { label: "GitHub", href: siteData.github, external: true, variant: "outline" },
     { label: "Resume", href: siteData.resume, external: true, variant: "ghost" },
   ],
 };
