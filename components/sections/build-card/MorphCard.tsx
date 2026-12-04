@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { easeInOut, useMotionTemplate, useScroll, useTransform } from "motion/react";
 import * as m from "motion/react-m";
-import DitherSurface from "@/components/effects/DitherSurface";
+import StarfieldSurface from "@/components/effects/StarfieldSurface";
 import { siteData } from "@/lib/data";
 import type { BuildCardData } from "@/lib/types";
 import StatList from "./StatList";
@@ -19,17 +19,17 @@ export default function MorphCard({ data }: MorphCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
-  // 0 closed tile, 1 fully open: grow 0-0.35, hold 0.35-0.65, shrink 0.65-1.
-  const open = useTransform(p, [0, 0.35, 0.65, 1], [0, 1, 1, 0], { ease: easeInOut });
+  // 0 closed tile, 1 fully open: grow 0-0.2, hold 0.2-0.8, shrink 0.8-1. The long hold gives the timeline room to play.
+  const open = useTransform(p, [0, 0.2, 0.8, 1], [0, 1, 1, 0], { ease: easeInOut });
   const half = useTransform(open, (o) => (1 - o) / 2);
   const radius = useTransform(open, [0, 1], [RADIUS_CLOSED, RADIUS_OPEN]);
   // The card is laid out open; inset percentages resolve per axis, so one value shrinks it to the square tile.
   const clipPath = useMotionTemplate`inset(calc((100% - ${TILE}px) * ${half}) round ${radius}px)`;
   const tileOpacity = useTransform(open, [0, 0.2], [1, 0]);
-  const contentOpacity = useTransform(p, [0.3, 0.4, 0.6, 0.7], [0, 1, 1, 0]);
-  const contentY = useTransform(p, [0.3, 0.4, 0.6, 0.7], [24, 0, 0, -24]);
+  const contentOpacity = useTransform(p, [0.15, 0.25, 0.75, 0.85], [0, 1, 1, 0]);
+  const contentY = useTransform(p, [0.15, 0.25, 0.75, 0.85], [24, 0, 0, -24]);
   // Spans the whole open phase so the ticks glide; the live tick settles centred as the card starts to close.
-  const rulerProgress = useTransform(p, [0.35, 0.65], [0, 1], { ease: easeInOut });
+  const rulerProgress = useTransform(p, [0.25, 0.75], [0, 1], { ease: easeInOut });
 
   return (
     <div ref={ref} className="h-full">
@@ -41,7 +41,7 @@ export default function MorphCard({ data }: MorphCardProps) {
             style={{ clipPath }}
             className="relative h-full overflow-hidden rounded-[2rem] border border-border bg-card motion-reduce:min-h-[78dvh] motion-reduce:[clip-path:none]!"
           >
-            <DitherSurface />
+            <StarfieldSurface />
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 bg-linear-to-b from-card/80 via-card/45 to-card/80"
@@ -49,10 +49,6 @@ export default function MorphCard({ data }: MorphCardProps) {
             <div
               aria-hidden
               className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-linear-to-b from-highlight/10 to-transparent"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-12 top-0 h-px bg-linear-to-r from-transparent via-highlight to-transparent"
             />
             <m.div
               style={{ opacity: contentOpacity, y: contentY }}

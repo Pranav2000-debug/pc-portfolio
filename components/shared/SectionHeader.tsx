@@ -33,7 +33,7 @@ export default function SectionHeader({ index, eyebrow, title, description, clas
           <m.span
             key={line}
             aria-hidden
-            className="block overflow-hidden pb-[0.06em]"
+            className={cn("block overflow-hidden pb-[0.06em]", i > 0 && "text-highlight")}
             initial="hidden"
             whileInView="shown"
             viewport={{ once: true, amount: 0.6 }}

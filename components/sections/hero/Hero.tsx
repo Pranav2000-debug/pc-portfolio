@@ -16,7 +16,9 @@ const outlineClass = "bg-transparent dark:bg-transparent hover:bg-foreground dar
 
 export default function Hero() {
   return (
-    <section id="top" className="relative isolate flex min-h-dvh flex-col justify-end overflow-hidden bg-background pt-[calc(72px+6vh)]">
+    <section id="top" className="relative isolate flex min-h-dvh flex-col justify-end overflow-hidden pt-[calc(72px+6vh)]">
+      {/* No section bg: the body paints it, so the fixed GridFrame columns show through. */}
+      <div aria-hidden className="hero-atmosphere pointer-events-none absolute inset-0" />
       <HeroFluid />
 
       <div className="relative z-1 px-(--gutter)">

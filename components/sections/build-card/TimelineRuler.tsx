@@ -3,7 +3,14 @@ import * as m from "motion/react-m";
 import { cn } from "@/lib/utils";
 import type { TimelineTick } from "@/lib/types";
 
-const TICK_WIDTH = 88;
+const TICK_WIDTH = 200;
+// Ruler-style minor marks: ten per tick, plus a taller one halfway between ticks.
+const MARK = "color-mix(in oklab, var(--muted-foreground) 45%, transparent)";
+const scaleStyle = {
+  backgroundImage: `linear-gradient(to right, ${MARK} 1px, transparent 1px), linear-gradient(to right, ${MARK} 1px, transparent 1px)`,
+  backgroundSize: `${TICK_WIDTH / 10}px 6px, ${TICK_WIDTH / 2}px 11px`,
+  backgroundRepeat: "repeat-x",
+};
 
 type TimelineRulerProps = {
   ticks: TimelineTick[];
@@ -21,7 +28,7 @@ function describe(ticks: TimelineTick[]) {
 }
 
 export default function TimelineRuler({ ticks, progress }: TimelineRulerProps) {
-  // Reduced motion pins the settled offset in CSS (right edge 44px = TICK_WIDTH / 2 past centre).
+  // Reduced motion pins the settled offset in CSS (right edge 100px = TICK_WIDTH / 2 past centre).
   // The track is anchored at the container centre, so x aligns a tick centre with it.
   const x = useTransform(progress, [0, 1], [-TICK_WIDTH / 2, -(ticks.length - 0.5) * TICK_WIDTH]);
 
@@ -34,10 +41,11 @@ export default function TimelineRuler({ ticks, progress }: TimelineRulerProps) {
       >
         <m.div
           style={{ x, width: ticks.length * TICK_WIDTH }}
-          className="absolute left-1/2 top-0 flex h-full items-start pt-8 motion-reduce:left-auto motion-reduce:right-[calc(50%-44px)] motion-reduce:transform-none!"
+          className="absolute left-1/2 top-0 flex h-full items-start pt-8 motion-reduce:left-auto motion-reduce:right-[calc(50%-100px)] motion-reduce:transform-none!"
         >
           <span className="absolute right-full top-8 w-screen border-t border-muted-foreground/40" />
           <span className="absolute left-full top-8 w-screen border-t border-dashed border-muted-foreground/40" />
+          <span className="absolute inset-x-0 top-8 h-3" style={scaleStyle} />
           {ticks.map((tick, i) => {
             const tall = !!tick.marker || tick.live;
             const showYear = i === 0 || tick.year !== ticks[i - 1].year;

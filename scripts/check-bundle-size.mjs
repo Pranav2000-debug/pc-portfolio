@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 
 // Critical path = JS the prerendered home page references directly (blocks hydration).
-// next/dynamic chunks (Splash Cursor, Dither) load after first paint and are not counted.
+// next/dynamic chunks (Splash Cursor, Starfield) load after first paint and are not counted.
 // Baseline 2026-12-02: 258_358 bytes gzipped; budget adds ~10% headroom. Tighten after wins, never raise without a reason here.
 const BUDGET_BYTES = 285_000;
 

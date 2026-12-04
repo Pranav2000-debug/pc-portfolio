@@ -21,7 +21,7 @@ export const siteData: SiteData = {
   email: "pranav.ch410@gmail.com",
   github: "https://github.com/Pranav2000-debug",
   linkedin: "https://www.linkedin.com/in/pranav-chandra-b8843818b/",
-  resume: "/resume/Pranav-Resume_20260118_054457_0000.pdf",
+  resume: "/resume/Pranav_Chandra_Resume.pdf",
   initials: "PC",
 };
 
@@ -72,14 +72,14 @@ export const buildCard: BuildCardData = {
     { value: "1", label: "dev workflow my team uses" },
   ],
   timeline: [
+    { month: "May", year: 2020, marker: "school done" },
+    { month: "Jan", year: 2021, marker: "pilot training" },
+    { month: "Oct", year: 2022, marker: "DGCA cleared" },
+    { month: "Jan", year: 2023, marker: "comp sci starts" },
+    { month: "Jan", year: 2024 },
+    { month: "Feb", year: 2025, marker: "freelance" },
+    { month: "Jan", year: 2026, marker: "graduated" },
     { month: "Mar", year: 2026, marker: "intern" },
-    { month: "Apr", year: 2026 },
-    { month: "May", year: 2026 },
-    { month: "Jun", year: 2026 },
-    { month: "Jul", year: 2026 },
-    { month: "Aug", year: 2026 },
-    { month: "Sep", year: 2026 },
-    { month: "Oct", year: 2026 },
     { month: "Nov", year: 2026, marker: "full-time" },
     { month: "Dec", year: 2026, live: true },
   ],
@@ -154,15 +154,15 @@ export const caseStudies: CaseStudyData[] = [
   },
   {
     slug: "ai-data-platform",
-    title: "RAG platform",
-    label: "RAG platform",
-    kind: "Full stack · React + Python API",
+    title: "Graph RAG SDK and platform",
+    label: "Graph RAG SDK and platform",
+    kind: "Platform engineering · React, TypeScript, TanStack Query, FastAPI, Postgres + Alembic, Redis, Dramatiq",
     year: "2026",
     previewCaption: "Web app → API → workers → index",
     role: "Platform engineer, frontend and backend",
     period: "Apr 2026 to present",
     summary:
-      "A multi-tenant RAG platform where teams connect documents, databases and cloud drives and query them in chat. I work across it: the React app, the FastAPI services behind it, and the background workers that keep tenant data moving.",
+      "A multi-tenant Graph RAG SDK and platform where teams connect documents, databases and cloud drives and query them in chat. I work across it: the React app, the FastAPI services behind it, and the background workers that keep tenant data moving.",
     steps: [
       {
         title: "Problem",
@@ -195,7 +195,21 @@ export const caseStudies: CaseStudyData[] = [
         ],
       },
     ],
-    stack: ["React", "TypeScript", "TanStack Query", "Python", "FastAPI", "PostgreSQL", "Redis", "Docker"],
+    stack: [
+      "React",
+      "TypeScript",
+      "TanStack Query",
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "SQLAlchemy",
+      "Alembic",
+      "PostgreSQL",
+      "Redis",
+      "Dramatiq",
+      "pytest",
+      "Docker",
+    ],
     diagram: {
       nodes: [
         { id: "sources", label: "Data sources", x: 12, y: 22 },
@@ -287,13 +301,13 @@ export const caseStudies: CaseStudyData[] = [
 export const experience: ExperienceEntryData[] = [
   {
     company: "Ahoy Labs",
-    location: "Remote",
+    location: "Dubai (Remote)",
     roles: [
       {
         title: "Software Engineer",
         period: "Nov 2026 - Present",
         bullets: [
-          "Ship features across a multi-tenant RAG platform: React app, FastAPI services and queue-driven workers.",
+          "Ship features across a multi-tenant Graph RAG SDK and platform: React app, FastAPI services and queue-driven workers.",
           "Built organisation access requests across API, email and UI: owner approvals, invites, retention cleanup and per-user rate limits, shipped behind a feature flag with migrations.",
           "Designed and built the spec-driven AI dev workflow the team ships with: task sizing, spec and plan gates, batched builds, independent review, a retro loop.",
           "Designing the operations console for a computer-vision platform: a Node backend-for-frontend with server-side sessions and proxied routes.",
@@ -303,7 +317,7 @@ export const experience: ExperienceEntryData[] = [
         title: "Software Engineering Intern",
         period: "Mar 2026 - Oct 2026",
         bullets: [
-          "Started the RAG platform's React app: auth and onboarding, orgs and projects, data ingestion, token refresh and error handling.",
+          "Started the Graph RAG platform's React app: auth and onboarding, orgs and projects, data ingestion, token refresh and error handling.",
           "Built the chat experience: responses streamed over SSE, edit and rewind, approval prompts, citations with document downloads, a side-pane document editor.",
           "Ran a performance pass on the app: route-level lazy loading, fixed chunk fragmentation, stopped the app shell remounting on navigation, compression with a security carve-out, and a bundle budget to hold the gains.",
           "Built data connector flows for cloud drives and databases, with stop and resume, polling and failure recovery.",
@@ -314,8 +328,8 @@ export const experience: ExperienceEntryData[] = [
     ],
   },
   {
-    company: "AOA Society Website",
-    location: "Noida, India",
+    company: "AOA (client)",
+    location: "India",
     roles: [
       {
         title: "Freelance Developer",
