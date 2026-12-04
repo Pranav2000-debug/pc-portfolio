@@ -1,6 +1,6 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
-import DitherSurface from "@/components/effects/DitherSurface";
+import StarfieldSurface from "@/components/effects/StarfieldSurface";
 import ExternalLink from "@/components/shared/ExternalLink";
 import SwapIcon from "@/components/shared/SwapIcon";
 import type { ContactData } from "@/lib/types";
@@ -13,7 +13,7 @@ type ContactCtaProps = Pick<ContactData, "emailLabel" | "email" | "linkedin" | "
 export default function ContactCta({ emailLabel, email, linkedin, github }: ContactCtaProps) {
   return (
     <div className="relative h-full overflow-hidden rounded-xl border bg-card">
-      <DitherSurface interactive={false} />
+      <StarfieldSurface interactive={false} />
       <div className="relative flex h-full flex-col justify-between gap-10 bg-card/70 p-6 sm:p-8">
         <div>
           <p className="font-mono text-label uppercase text-muted-foreground">{emailLabel}</p>
